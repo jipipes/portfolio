@@ -7,6 +7,8 @@ markdown: kramdown
 kramdown:
   input: GFM
   hard_wrap: false
+# 홈 화면 프로필 사진: true로 바꾸면 사진이 나옵니다
+show_photo: false
 collections:
   projects:
     output: true

@@ -9,11 +9,10 @@ title: Portfolio
 <table class="facts">
 <tr><td>경험</td><td>데이터 파이프라인 실행 환경 구축, Shell과 Python으로 운영 작업과 장애 감지 자동화</td></tr>
 <tr><td>관심</td><td>서버와 네트워크의 동작 원리, 운영 자동화, 안정적인 실행 환경</td></tr>
-<tr><td>아직 없는 것</td><td>서버 하드웨어와 대규모 클러스터 운영 경험</td></tr>
 </table>
-</div><div class="side"><img class="avatar" src="{{ '/assets/img/profile.jpg' | relative_url }}" alt="정수진"><b>이메일</b>soojin.jeong.work@gmail.com
-<b>소속</b>팬딩 AI&amp;DATA팀 인턴<br>2026.07 ~ 2026.12
-<b>자격 및 어학</b>SQLD | ADsP | TOEIC 880</div></div>
+</div><div class="side">{% if site.show_photo %}<img class="avatar" src="{{ '/assets/img/profile.jpg' | relative_url }}" alt="정수진">{% endif %}<b>이메일</b>soojin.jeong.work@gmail.com
+<b>경력</b>팬딩 AI&amp;DATA팀 인턴<br>2026.07 ~ 2026.12
+<b>자격 및 어학</b>TOEIC 880 (2026.09)<br>SQLD (2024.04)<br>ADsP (2024.03)</div></div>
 
 <h2>프로젝트</h2>
 {% assign items = site.projects | sort: "order" %}
@@ -25,14 +24,7 @@ title: Portfolio
 
 <h2>이력</h2>
 <table class="news">
-<tr><td>2026.07 ~</td><td>팬딩 AI&amp;DATA팀. 데이터 실행 환경을 공유 작업 환경에서 독립된 인프라로 옮기고, 운영 자동화와 장애 감지를 구축했습니다.</td></tr>
-<tr><td>2026.02 ~ 04</td><td>KISIA 시큐리티 아카데미에서 Linux, 네트워크, 취약점 진단 실습 교육을 들었습니다. 프로젝트를 하지 않아 수료는 못 했습니다.</td></tr>
-<tr><td>2025.09 ~ 2026.01</td><td>프로그래머스 데이터 엔지니어링 데브코스 7기를 수료했습니다. 최종 프로젝트에서 AWS 인프라를 맡았습니다.</td></tr>
+<tr><td>2026.07 ~</td><td>팬딩 AI&amp;DATA팀 인턴. 데이터 실행 환경 이전, 운영 자동화, 장애 감지 구축</td></tr>
+<tr><td>2026.02 ~ 04</td><td>KISIA 시큐리티 아카데미 교육 (Linux, 네트워크, 취약점 진단 실습)</td></tr>
+<tr><td>2025.09 ~ 2026.01</td><td>프로그래머스 데이터 엔지니어링 데브코스 7기 수료. 최종 프로젝트에서 AWS 인프라 담당</td></tr>
 </table>
-
-<h2>앞으로 채울 부분</h2>
-<ul>
-<li>서버 하드웨어: <code>lspci</code>, <code>lscpu</code>, <code>ethtool</code> 출력이 PCIe, NUMA, NIC 큐와 어떻게 이어지는지 장비를 보며 익히려 합니다.</li>
-<li>Ansible: Pulumi와 Flux로 써 본 선언형 구성을 Ansible로 여러 서버에 적용해 볼 계획입니다.</li>
-<li>Prometheus: Grafana와 Slack 알림에서 한 걸음 더 나아가, 지표 수집부터 직접 구성해 보겠습니다.</li>
-</ul>
