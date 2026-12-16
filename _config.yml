@@ -1,0 +1,21 @@
+title: Portfolio
+description: 인프라 시스템 엔지니어 (신입) 정수진의 포트폴리오
+url: "https://jipipes.github.io"
+baseurl: "/portfolio"
+lang: ko
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name/
+  troubleshooting:
+    output: true
+    permalink: /troubleshooting/:name/
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor

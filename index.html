@@ -1,20 +1,38 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>정수진 · 정수진</title><meta name="description" content="인프라 엔지니어 지망 · 신입"><link rel="stylesheet" href="assets/style.css"></head><body><header class="nav"><div class="in"><a class="brand" href="./">정수진</a><ul><li><a href="" class="on">about</a></li><li><a href="projects/" class="">projects</a></li></ul></div></header><main><h1 class="post-title">정수진</h1><p class="desc">인프라 엔지니어 지망 · 신입</p><div class="profile"><div class="txt">
-<p>한국외국어대학교 국제통상학과를 졸업하고, 데이터 엔지니어링 데브코스를 거쳐 2026년 7월부터 팬딩 AI&amp;DATA팀에서 인턴으로 일하고 있습니다.</p>
-<p>처음에는 데이터 파이프라인을 만들고 싶었습니다. 그런데 파이썬으로 하나하나 돌리던 작업을 인프라로 자동화하면서, 데이터보다 시스템이 어떻게 구성되고 어디서 실행되는지가 더 궁금해졌습니다. 예전에는 코드를 열어 봐야 무엇이 실행되는지 알 수 있었는데, 자동화된 환경에서는 팀원 모두가 작업과 실행 상태를 같이 볼 수 있었고, 그게 일하는 방식을 바꾼다는 점이 좋았습니다.</p>
-<p>서버 하드웨어나 큰 클러스터를 운영해 본 적은 아직 없습니다. 지금까지는 클라우드와 공유 인프라 위에서 문제를 찾고, 고치고, 반복되는 일을 자동화했습니다. 그중 다섯 가지를 아래에 정리했습니다.</p>
-</div><div class="side"><img class="avatar" src="assets/img/profile.jpg" alt="정수진"><b>연락</b>soojin.jeong.work@gmail.com
-<b>지금</b>팬딩 AI&amp;DATA팀 인턴<br>(2026.07 ~ 2026.12)
-<b>자격 · 어학</b>SQLD · ADsP · TOEIC 880</div></div>
-<h2>프로젝트</h2><div class="cards"><a class="card" href="projects/ec2-oom/"><img src="assets/img/oom.svg" alt="EC2가 멈춘 줄 알았는데 OOM이었다 도식"><div class="b"><h4>EC2가 멈춘 줄 알았는데 OOM이었다</h4><p>free와 dmesg로 OOM Killer를 확인하고, Swap 다음에 진짜 원인(동시 실행 수 16)을 찾아 2로 조정</p><span class="k">Linux 장애 분석</span></div></a><a class="card" href="projects/db-index/"><img src="assets/img/index.svg" alt="운영 DB 조회 8.07초 → 0.07초 도식"><div class="b"><h4>운영 DB 조회 8.07초 → 0.07초</h4><p>타임아웃의 원인을 인덱스 구조에서 찾고, 복합 인덱스를 CONCURRENTLY로 적용</p><span class="k">원인 분석 · PostgreSQL</span></div></a><a class="card" href="projects/alerting/"><img src="assets/img/alerting.svg" alt="장애를 먼저 알아채는 감시 센서 도식"><div class="b"><h4>장애를 먼저 알아채는 감시 센서</h4><p>실패, 검사 실패, 누락, 지연, 정체를 구분해서 알리고, 일시 오류는 재시도로 넘기기</p><span class="k">Python · Slack</span></div></a><a class="card" href="projects/readonly-grafana/"><img src="assets/img/roles.svg" alt="팀이 같은 운영 화면을 안전하게 보게 만들기 도식"><div class="b"><h4>팀이 같은 운영 화면을 안전하게 보게 만들기</h4><p>조회 전용 DB 역할과 run.sh 하나로 로컬 Grafana를 같은 방식으로 실행</p><span class="k">Shell · 권한 분리</span></div></a><a class="card" href="projects/gitops/"><img src="assets/img/gitops.svg" alt="코드로 정의하고 Git으로 배포하기 도식"><div class="b"><h4>코드로 정의하고 Git으로 배포하기</h4><p>Pulumi, GitHub Actions, Flux 흐름 안에서 데이터 실행 환경을 코드로 옮긴 일</p><span class="k">IaC · GitOps</span></div></a></div>
+---
+layout: default
+title: Portfolio
+---
+<h1 class="post-title">정수진</h1>
+<p class="desc">인프라 시스템 엔지니어 (신입)</p>
+<p class="lead">파이프라인을 자동화하다 시스템 구조가 궁금해져 인프라로 왔습니다.</p>
+<div class="profile"><div class="txt">
+<table class="facts">
+<tr><td>경험</td><td>데이터 파이프라인 실행 환경 구축, Shell과 Python으로 운영 작업과 장애 감지 자동화</td></tr>
+<tr><td>관심</td><td>서버와 네트워크의 동작 원리, 운영 자동화, 안정적인 실행 환경</td></tr>
+<tr><td>아직 없는 것</td><td>서버 하드웨어와 대규모 클러스터 운영 경험</td></tr>
+</table>
+</div><div class="side"><img class="avatar" src="{{ '/assets/img/profile.jpg' | relative_url }}" alt="정수진"><b>이메일</b>soojin.jeong.work@gmail.com
+<b>소속</b>팬딩 AI&amp;DATA팀 인턴<br>2026.07 ~ 2026.12
+<b>자격 및 어학</b>SQLD | ADsP | TOEIC 880</div></div>
+
+<h2>프로젝트</h2>
+{% assign items = site.projects | sort: "order" %}
+{% include cards.html items=items cls="big" %}
+
+<h2>트러블슈팅</h2>
+{% assign cases = site.troubleshooting | sort: "order" %}
+{% include cards.html items=cases %}
+
 <h2>이력</h2>
 <table class="news">
-<tr><td>2026.07 ~</td><td>팬딩 AI&amp;DATA팀 인턴. 데이터 실행 환경을 공유 작업 환경에서 독립된 인프라로 옮기고, 운영 자동화와 장애 감지를 맡았습니다.</td></tr>
-<tr><td>2026.02 ~ 04</td><td>KISIA 시큐리티 아카데미 교육 참여(Linux, 네트워크, 취약점 진단 실습). 프로젝트에 참여하지 않아 수료하지는 않았습니다.</td></tr>
-<tr><td>2025.09 ~ 2026.01</td><td>프로그래머스 데이터 엔지니어링 데브코스 7기 수료. 최종 프로젝트에서 AWS 인프라 관리를 맡았습니다.</td></tr>
+<tr><td>2026.07 ~</td><td>팬딩 AI&amp;DATA팀. 데이터 실행 환경을 공유 작업 환경에서 독립된 인프라로 옮기고, 운영 자동화와 장애 감지를 구축했습니다.</td></tr>
+<tr><td>2026.02 ~ 04</td><td>KISIA 시큐리티 아카데미에서 Linux, 네트워크, 취약점 진단 실습 교육을 들었습니다. 프로젝트를 하지 않아 수료는 못 했습니다.</td></tr>
+<tr><td>2025.09 ~ 2026.01</td><td>프로그래머스 데이터 엔지니어링 데브코스 7기를 수료했습니다. 최종 프로젝트에서 AWS 인프라를 맡았습니다.</td></tr>
 </table>
-<h2>다음에 공부할 것</h2>
+
+<h2>앞으로 채울 부분</h2>
 <ul>
-<li>서버 하드웨어 구조: PCIe, NUMA, NIC 큐가 <code>lspci</code>, <code>lscpu</code>, <code>ethtool</code> 출력과 어떻게 연결되는지</li>
-<li>Ansible로 여러 대의 서버에 OS 설정과 패치를 배포하는 방법. 지금은 Pulumi, Flux로 비슷한 개념을 써 본 정도입니다.</li>
-<li>Prometheus로 서버 상태를 수집하는 방법. 지금은 Grafana와 Slack 알림, CloudWatch를 써 봤습니다.</li>
-</ul></main><footer>© 2026 정수진 · 레이아웃은 <a href="https://github.com/alshedivat/al-folio">al-folio</a>(MIT)를 참고해 만들었습니다.</footer></body></html>
+<li>서버 하드웨어: <code>lspci</code>, <code>lscpu</code>, <code>ethtool</code> 출력이 PCIe, NUMA, NIC 큐와 어떻게 이어지는지 장비를 보며 익히려 합니다.</li>
+<li>Ansible: Pulumi와 Flux로 써 본 선언형 구성을 Ansible로 여러 서버에 적용해 볼 계획입니다.</li>
+<li>Prometheus: Grafana와 Slack 알림에서 한 걸음 더 나아가, 지표 수집부터 직접 구성해 보겠습니다.</li>
+</ul>

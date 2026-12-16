@@ -1,0 +1,5 @@
+<div class="cards {{ include.cls }}">
+{% for d in include.items %}
+<a class="card" href="{{ d.url | relative_url }}"><img src="{{ d.image | prepend: '/assets/img/' | relative_url }}" alt="{{ d.title }} 도식"><div class="b"><h4>{{ d.title }}</h4><p>{{ d.description }}</p><span class="k">{{ d.keywords }}</span></div></a>
+{% endfor %}
+</div>

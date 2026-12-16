@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% if page.url == "/" %}Portfolio{% else %}{{ page.title }} - 정수진{% endif %}</title>
+<meta name="description" content="{{ page.description | default: site.description }}">
+<link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+</head>
+<body>
+<header class="nav"><div class="in">
+<a class="brand" href="{{ '/' | relative_url }}">Portfolio</a>
+<ul>
+<li><a href="{{ '/' | relative_url }}" class="{% if page.url == '/' %}on{% endif %}">about</a></li>
+<li><a href="{{ '/projects/' | relative_url }}" class="{% if page.url contains '/projects' %}on{% endif %}">projects</a></li>
+<li><a href="{{ '/troubleshooting/' | relative_url }}" class="{% if page.url contains '/troubleshooting' %}on{% endif %}">troubleshooting</a></li>
+</ul></div></header>
+<main>
+{{ content }}
+</main>
+<footer>© 2026 정수진</footer>
+</body>
+</html>
