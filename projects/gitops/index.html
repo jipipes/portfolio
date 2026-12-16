@@ -1,12 +1,23 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>코드로 정의하고 Git으로 배포하기 · 정수진</title><meta name="description" content="Pulumi, GitHub Actions, Flux 흐름 안에서 데이터 실행 환경을 코드로 옮긴 일"><link rel="stylesheet" href="../../assets/style.css"></head><body><header class="nav"><div class="in"><a class="brand" href="../../">정수진</a><ul><li><a href="../../" class="">about</a></li><li><a href="../../projects/" class="on">projects</a></li></ul></div></header><main><h1 class="post-title">코드로 정의하고 Git으로 배포하기</h1><p class="desc">Pulumi, GitHub Actions, Flux 흐름 안에서 데이터 실행 환경을 코드로 옮긴 일</p><p class="meta">팬딩 AI&amp;DATA팀 · 2026.11 ~ 12</p>
-<p>데이터 작업은 공용 작업 실행 환경의 자원과 스케줄을 쓰고 있었고, 설정을 바꿀 때마다 DevOps에 요청해야 했습니다. 이걸 기존 EKS 클러스터 안의 데이터 전용 영역으로 옮겼습니다. 저는 요구사항 정리와 설계, 코드와 변경 PR 작성을 맡았고, 리뷰와 머지, 적용은 DevOps가 했습니다. EKS와 배포 표준은 DevOps가 만든 것을 따랐고, 클러스터 전체를 제가 구축한 것은 아닙니다.</p>
-<figure><img src="../../assets/img/gitops.svg" alt="이미지 게시와 배포 흐름"><figcaption>Actions는 클러스터에 직접 배포하지 않습니다. dev와 prod는 저장소와 태그가 분리돼 있습니다.</figcaption></figure>
-<h2>내가 한 일</h2>
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>공용 배치에서 EKS로 옮긴 데이터 실행 환경 · 정수진</title><meta name="description" content="Dagster 실행 환경을 설계하고, 이미지 배포와 운영 상태 확인을 자동화한 과정"><link rel="stylesheet" href="../../assets/style.css"></head><body><header class="nav"><div class="in"><a class="brand" href="../../">정수진</a><ul><li><a href="../../" class="">about</a></li><li><a href="../../projects/" class="on">projects</a></li></ul></div></header><main>
+<h1 class="post-title">공용 배치에서 EKS로 옮긴 데이터 실행 환경</h1>
+<p class="desc">Dagster 실행 환경을 설계하고, 이미지 배포와 운영 상태 확인을 자동화한 과정</p>
+<p class="meta">팬딩 AI&amp;DATA팀 · 2026.11 ~ 12</p>
+<p>공용 AWS Batch의 자원 제약으로 데이터 작업을 나눠 실행했고, 스케줄이나 실행 설정을 바꿀 때마다 DevOps에 요청해야 했습니다. 날짜별 재처리와 단계별 검사까지 관리할 수 있도록 기존 EKS 안에 데이터 전용 실행 환경을 설계했습니다.</p>
+<p><strong>내 역할</strong> · 요구사항 정의, 기술 비교, Pulumi·Helm·Kustomize 변경 PR 작성, Job 실행과 배포 검증을 맡았습니다. 공용 인프라의 리뷰·승인·적용은 DevOps가 담당했습니다.</p>
+<h2>실행 구조와 기술 선택</h2>
+<div class="architecture" aria-label="배치 실행 구조 비교">
+  <div><strong>전환 전</strong><p>EventBridge → 공용 작업 대기열 → AWS Batch</p></div>
+  <div><strong>전환 후</strong><p>Dagster 센서·대기열 → K8sRunLauncher → 데이터 전용 노드의 Kubernetes Job</p></div>
+</div>
+<p>Dagster를 택한 이유는 날짜 단위로 재처리할 수 있고, 데이터 간 의존성과 필수 검사를 실행 조건에 반영할 수 있어서입니다. 기존 EKS를 활용해 팀의 배포 표준을 따르면서 데이터 작업을 실행할 위치를 분리했습니다.</p>
+<h2>구성과 배포</h2>
+<p>Pulumi로 S3·ECR·IAM 변경안을 작성하고, Helm과 Kustomize로 dev·prod 워크로드 구성을 나눴습니다. GitHub Actions에서 Docker 이미지 안의 Dagster 정의를 실제로 검증한 뒤 ECR에 게시하도록 했습니다. 처음에는 Python 모듈 import만 확인했지만, 리뷰에서 지연 로딩 때문에 문제가 있는 정의를 놓칠 수 있다는 점을 발견해 정의 검증 명령으로 변경했습니다.</p>
+<figure><img src="../../assets/img/gitops.svg" alt="GitHub Actions에서 ECR에 게시한 이미지를 Flux가 매니페스트에 반영하고 EKS에 적용하는 흐름"><figcaption>이미지 게시 이후 Flux가 매니페스트의 이미지 태그를 갱신하고, EKS의 배포 설정에 반영합니다.</figcaption></figure>
+<h2>운영팀이 실행을 확인하는 방법</h2>
 <ul>
-<li>Pulumi로 AWS 자원(S3, ECR, IAM)을, Helm과 Kustomize로 환경별 배포 구성을 코드로 정의했습니다.</li>
-<li>GitHub Actions로 dev, main 브랜치별 ECR 이미지 게시 워크플로우를 썼습니다(베이스 이미지는 digest로 고정). 게시 전에 Dagster 정의를 실제로 로딩해 보는 단계를 넣었습니다. 처음에는 모듈 import만 확인했는데, 지연 로딩 때문에 깨진 정의를 놓칠 수 있다는 리뷰를 받고 정의 검증 명령으로 바꿨습니다.</li>
-<li>인프라와 배포 변경 절차, dev → main 승격 규칙, 인프라 요청 방법을 문서로 정리했습니다.</li>
-<li>컨테이너를 non-root로 돌리도록 바꿨고, 전환 중 CI에서 생긴 권한 오류(root 소유 폴더에 쓰기 불가)를 고쳤습니다. 운영 첫 실행 전에 한 보안 정리이고 장애 복구는 아닙니다.</li>
+  <li><a href="../readonly-grafana/">Grafana 운영 조회</a> · 팀원이 로컬 Grafana에서 실행 이력을 볼 수 있도록 조회 전용 DB 역할과 Shell 실행 스크립트를 구성했습니다. 조회 성공과 쓰기 거부를 확인했습니다.</li>
+  <li><a href="../alerting/">Python 감시 센서</a> · 실행 실패와 실행 자체가 없거나 지연되는 경우를 구분하고, 경계 시각 및 중복 알림 조건을 테스트했습니다.</li>
 </ul>
-<h2>지금 상태</h2>
-<p>브론즈, 실버, 골드 단계가 운영 환경에서 실행 중이고, 골드 서빙 DB의 RDS 이전은 진행 중입니다. 내부 관리 화면에 사용자 단위 인증을 붙이는 OAuth2 Proxy 도입은 설계와 dev 배포 구성 PR까지 했고 리뷰 중입니다. Ansible과 Terraform은 써 보지 않았고, Pulumi와 Flux로 같은 개념(선언한 상태를 코드와 Git으로 관리)을 경험했습니다.</p><div class="pager"><span><a href="../readonly-grafana/">← 팀이 같은 운영 화면을 안전하게 보게 만들기</a></span><span></span></div></main><footer>© 2026 정수진 · 레이아웃은 <a href="https://github.com/alshedivat/al-folio">al-folio</a>(MIT)를 참고해 만들었습니다.</footer></body></html>
+<h2>확인한 결과</h2>
+<p>2026년 12월 기준, 운영 브론즈의 정기 적재와 개발 환경에서 브론즈·실버 자동 실행을 확인했습니다. 골드 서빙 DB의 RDS 이전은 진행 중이었습니다.</p>
+<div class="pager"><span></span><span><a href="../ec2-oom/">EC2 메모리 부족으로 멈춘 Airflow 복구</a></span></div></main><footer>© 2026 정수진 · 레이아웃은 <a href="https://github.com/alshedivat/al-folio">al-folio</a>(MIT)를 참고해 만들었습니다.</footer></body></html>

@@ -29,7 +29,7 @@ ul,ol{padding-left:22px}li{margin:4px 0}
 .card:hover{box-shadow:0 4px 14px rgba(0,0,0,.09);text-decoration:none}
 .card img{display:block;width:100%;height:auto;background:var(--soft);border-bottom:1px solid var(--line)}
 .card .b{padding:14px 16px 16px}
-.card h4{margin:0 0 4px;font-size:1.05rem;font-weight:600;line-height:1.45}
+.card h3{margin:0 0 4px;font-size:1.05rem;font-weight:600;line-height:1.45}
 .card p{margin:0;color:var(--sub);font-size:14.5px;line-height:1.65}
 .card .k{display:block;margin-top:8px;font-size:13px;color:var(--accent)}
 .news{width:100%;border-collapse:collapse;font-size:15px;margin:10px 0}
@@ -50,3 +50,21 @@ figcaption{font-size:13.5px;color:var(--sub);margin-top:6px}
 footer{border-top:1px solid var(--line);color:var(--sub);font-size:13.5px;text-align:center;padding:22px 20px 40px}
 main{overflow-wrap:anywhere}.t code,p code,li code{overflow-wrap:anywhere;word-break:break-all}
 @media(max-width:560px){.post-title{font-size:1.8rem}.nav ul{gap:16px}.nav li a{font-size:14px}.profile .side{flex-basis:100%}}
+
+.architecture {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 16px 0;
+}
+.architecture > div {
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--soft);
+}
+.architecture p { margin: 5px 0 0; }
+@media (max-width: 560px) {
+  .architecture { grid-template-columns: 1fr; }
+  .pager { flex-wrap: wrap; gap: 10px; }
+}
