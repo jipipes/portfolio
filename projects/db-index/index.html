@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>운영 DB 조회 8.07초 → 0.07초 · 정수진</title><meta name="description" content="타임아웃의 원인을 인덱스 구조에서 찾아 복합 인덱스로 해결한 과정"><link rel="stylesheet" href="../../assets/style.css"></head><body><header class="nav"><div class="in"><a class="brand" href="../../">정수진</a><ul><li><a href="../../" class="">about</a></li><li><a href="../../projects/" class="on">projects</a></li></ul></div></header><main><h1 class="post-title">운영 DB 조회 8.07초 → 0.07초</h1><p class="desc">타임아웃의 원인을 인덱스 구조에서 찾아 복합 인덱스로 해결한 과정</p><p class="meta">팬딩 AI&amp;DATA팀 · 2026.11</p>
+<p>신규 크리에이터의 과거 데이터를 채우는 자동 백필이 DB의 8초 statement timeout에 걸려 이틀 연속 실패했습니다. 신규 크리에이터 7명의 과거 데이터가 비어 있었습니다.</p>
+<h2>원인</h2>
+<p>수백만 행 규모의 결제 테이블에서 "크리에이터별 첫 결제 시각"을 구하는 조회였습니다. <code>creator_id</code>와 <code>paid_at</code>에 각각 단일 인덱스만 있어서, 조건에 맞는 행을 넓게 훑어야 했습니다. 같은 조회를 직접 재 보니 8.67초, 6.24초가 나와 타임아웃과 일치했습니다.</p>
+<h2>두 단계로 대응</h2>
+<p>먼저 타임아웃(SQLSTATE 57014)이 나면 그 건만 건너뛰고 기록하도록 바꿔서, 다른 처리까지 멈추지 않게 했습니다. 그다음 근본 원인인 인덱스를 고쳤습니다.</p>
+<pre><code>CREATE INDEX CONCURRENTLY idx_example
+  ON payments (creator_id, paid_at);</code></pre>
+<p>동등 조건 열(<code>creator_id</code>)을 앞에, 정렬 열(<code>paid_at</code>)을 뒤에 두면 조건에 맞는 위치에서 바로 첫 행을 읽을 수 있습니다. 운영 중인 큰 테이블이라 적재 쓰기를 오래 막지 않도록 <code>CONCURRENTLY</code>를 썼고, 롤백 SQL과 적용 후 확인 쿼리도 같이 준비했습니다. (인덱스 이름은 예시입니다.)</p>
+<figure><img src="../../assets/img/index.svg" alt="변경 전후 조회 시간 비교"><figcaption>동일 조회의 응답 시간. 전체 파이프라인 시간이나 데이터 복구율이 아닙니다.</figcaption></figure>
+<h2>남은 것</h2>
+<p>이 페이지에는 실행 계획(<code>EXPLAIN (ANALYZE, BUFFERS)</code>) 원문을 싣지 않았습니다. 인덱스가 왜 빨라졌는지는 위처럼 설명할 수 있고, 면접에서 실행 계획을 같이 보며 이야기할 수 있습니다.</p><div class="pager"><span><a href="../ec2-oom/">← EC2가 멈춘 줄 알았는데 OOM이었다</a></span><span><a href="../alerting/">장애를 먼저 알아채는 감시 센서 →</a></span></div></main><footer>© 2026 정수진 · 레이아웃은 <a href="https://github.com/alshedivat/al-folio">al-folio</a>(MIT)를 참고해 만들었습니다.</footer></body></html>
