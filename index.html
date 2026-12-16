@@ -4,14 +4,13 @@ title: Portfolio
 ---
 <h1 class="post-title">정수진</h1>
 <p class="desc">인프라 시스템 엔지니어</p>
+<div class="profile"><div class="txt">
 <p class="lead">메모리가 모자라 데이터 작업이 멈췄습니다. 그래서 그 작업이 돌아가는 환경부터 새로 설계했습니다.</p>
-<p>이 일을 계기로 작업이 어디서 실행되는지와 실패했을 때 어디부터 확인해야 하는지에 더 관심이 생겼습니다.</p>
-<table class="facts">
-<tr><td>이메일</td><td>soojin.jeong.work@gmail.com</td></tr>
-<tr><td>경력</td><td>팬딩 AI&amp;DATA팀 인턴 | 2026.07 ~ 2026.12</td></tr>
-<tr><td>학력</td><td>한국외국어대학교 국제통상학과 졸업 (2026.08)</td></tr>
-<tr><td>자격 및 어학</td><td>TOEIC 880 (2026.09) | SQLD (2024.04) | ADsP (2024.03)</td></tr>
-</table>
+<p>이제는 그 환경을 떠받치는 Linux 서버와 네트워크까지 다루고 싶습니다.</p>
+</div><div class="side">{% if site.show_photo %}<img class="avatar" src="{{ '/assets/img/profile.jpg' | relative_url }}" alt="정수진">{% endif %}<b>이메일</b>soojin.jeong.work@gmail.com
+<b>경력</b>팬딩 AI&amp;DATA팀 인턴<br>2026.07 ~ 2026.12
+<b>학력</b>한국외국어대학교 국제통상학과<br>2020.03 ~ 2026.08 졸업
+<b>자격 및 어학</b>TOEIC 880 (2026.09)<br>SQLD (2024.04)<br>ADsP (2024.03)</div></div>
 
 <h2>프로젝트</h2>
 {% assign items = site.projects | sort: "order" %}
