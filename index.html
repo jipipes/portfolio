@@ -12,13 +12,63 @@ title: Portfolio
 <b>학력</b>한국외국어대학교 국제통상학과<br>2020.03 ~ 2026.08 졸업
 <b>자격 및 어학</b>TOEIC 880 (2026.09)<br>SQLD (2024.04)<br>ADsP (2024.03)</div></div>
 
-<h2>프로젝트</h2>
-{% assign items = site.projects | sort: "order" %}
-{% include cards.html items=items cls="big" %}
+<h2>실무 경험</h2>
+<h3>데이터 파이프라인 전용 실행 환경 구축</h3>
+<p class="meta">팬딩 AI&amp;DATA팀 인턴 | 2026.09 ~ 2026.12 | Dagster | EKS | Pulumi | Flux | S3</p>
+<div style="display:flex;gap:30px;flex-wrap:wrap">
+<div style="flex:1 1 300px"><p><strong>문제</strong></p>
+<p>실행이 단계별 스케줄이나 사람의 수동 실행에 의존했습니다. 앞 단계가 실패해도 뒤 단계가 그대로 돌았고 누군가 쿼리를 해 봐야 문제를 알 수 있었습니다. 공용 작업 환경의 메모리 초과로 정기 실행이 실패하기도 했고 설정을 바꿀 때마다 DevOps에 요청해야 했습니다.</p></div>
+<div style="flex:1 1 300px"><p><strong>내 역할과 결과</strong></p>
+<ul>
+<li>요구사항 정리, 설계, 코드와 변경 PR 작성</li>
+<li>기존 EKS 안에 데이터 전용 실행 환경을 구성했습니다.</li>
+<li>브론즈, 실버, 골드 단계가 운영 환경에서 돌고 있습니다.</li>
+<li>감시 센서는 dev에서 일부러 낸 실패를 약 70초 만에 감지했습니다.</li>
+</ul></div>
+</div>
+<figure><a href="{{ '/projects/fanding-data-infra/' | relative_url }}"><img src="{{ '/assets/img/data-infra.svg' | relative_url }}" alt="데이터 인프라 구조도"></a><figcaption>실선은 데이터 흐름, 점선은 실행 제어와 알림. 브론즈는 원본 적재, 실버는 정제와 검사, 골드는 서비스용 데이터</figcaption></figure>
+
+<h4>오케스트레이터 선택</h4>
+<p>가장 풀고 싶던 문제는 실패를 쿼리로 확인해야 알 수 있다는 점이었습니다. Airflow는 현재 데이터 규모에 비해 과하다는 피드백을 받아 가벼운 오케스트레이터를 찾았습니다. Prefect, Dagster, Argo Workflows, Kubernetes CronJob을 비교해 Dagster를 골랐습니다.</p>
+<ul>
+<li>기존의 테이블별, 날짜별 상태 관리를 그대로 쓸 수 있음</li>
+<li>별도 개발 없이 운영 기능을 제공. 실행 이력 화면, 날짜별 재처리, 표에 붙이는 데이터 검사를 기본으로 지원하며 Prefect는 백필과 검사를 직접 구현해야 했음</li>
+<li>전사가 개발 중인 AWS 환경에 맞출 수 있음</li>
+<li>비용이 현재보다 크게 늘지 않음</li>
+</ul>
+<p>기존 스크립트를 자산 단위로 다시 정의해야 하는 이관 부담은 있었습니다.</p>
+<p>실행은 기존 EKS의 데이터 전용 노드에서 합니다. 회사가 서비스를 ECS에서 EKS로 옮기는 중이어서 DevOps 표준에 맞췄고 상주 ECS의 비용과 AWS Batch 연동 제약도 고려했습니다.</p>
+
+<h4>실행 환경 설계와 배포</h4>
+<figure><img src="{{ '/assets/img/gitops.svg' | relative_url }}" alt="이미지 게시와 배포 흐름"><figcaption>Actions는 클러스터에 직접 배포하지 않음</figcaption></figure>
+<p>AWS 자원은 Pulumi로, 환경별 배포 구성은 Helm과 Kustomize로 코드화했습니다. PR이 머지되면 GitHub Actions가 이미지를 ECR에 올리고 Flux가 새 태그를 감지해 EKS에 반영합니다. 게시 전에 Dagster 정의를 실제로 불러 보는 검증을 넣었습니다. <a href="{{ '/troubleshooting/gitops/' | relative_url }}">데이터 실행 환경의 코드화와 Git 배포</a></p>
+
+<h4>운영 상태 조회와 장애 감지</h4>
+<figure><img src="{{ '/assets/img/roles.svg' | relative_url }}" alt="조회 경로와 쓰기 경로의 분리"><figcaption>파란 선은 조회, 빨간 선은 쓰기</figcaption></figure>
+<p>실행 실패, 검사 실패, 누락, 완료 지연, 정체를 구분하는 감시 센서를 만들어 Slack으로 알립니다. 실행 기록에는 Run별 최대 메모리 사용량을 남기고 브론즈 Job에는 최대 실행 시간 1시간을 두었습니다. <a href="{{ '/troubleshooting/alerting/' | relative_url }}">누락과 정체까지 잡아내는 감시 센서</a></p>
+<p>팀원은 개발 접속 정보만 받아 운영 상태를 볼 수 없었습니다. 조회 전용 DB 역할과 로컬 Grafana 실행 스크립트를 만들어 쓰기 권한 없이 같은 화면을 보게 했습니다. <a href="{{ '/troubleshooting/readonly-grafana/' | relative_url }}">쓰기 권한 없는 운영 화면 공유</a></p>
+<p><a href="{{ '/projects/fanding-data-infra/' | relative_url }}">아키텍처, 구축 과정, 회고 전체 보기</a></p>
+
+<h2>교육 프로젝트</h2>
+<h3>농수산물 가격 비교 대시보드 인프라</h3>
+<p class="meta">프로그래머스 데브코스 최종 프로젝트 | 4인 팀 | 2025.11 ~ 2026.01 | 8팀 중 2위</p>
+<div style="display:flex;gap:30px;flex-wrap:wrap;align-items:flex-start">
+<div style="flex:1 1 320px"><figure><a href="{{ '/projects/devcourse-platform/' | relative_url }}"><img src="{{ '/assets/img/devcourse-aws.svg' | relative_url }}" alt="데브코스 AWS 구성도"></a></figure></div>
+<div style="flex:1 1 300px">
+<ul>
+<li><strong>내 역할</strong> AWS 인프라 구축. 데이터 변환용 EC2와 대시보드용 EC2, RDS, S3, Athena를 VPC 안에 구성했습니다.</li>
+<li><strong>자동화</strong> 비용 때문에 멈추는 EC2와 RDS를 매일 손으로 켜야 했습니다. EventBridge와 Lambda로 매일 09:01에 자동으로 켜지게 만들었습니다.</li>
+<li><strong>장애</strong> Airflow를 올린 EC2가 통째로 멈춘 원인을 커널 로그로 찾았습니다. <a href="{{ '/troubleshooting/ec2-oom/' | relative_url }}">EC2 멈춤, 원인은 OOM Killer</a></li>
+</ul>
+<p><a href="{{ '/projects/devcourse-platform/' | relative_url }}">전체 내용 보기</a></p></div>
+</div>
 
 <h2>트러블슈팅</h2>
-{% assign cases = site.troubleshooting | sort: "order" %}
-{% include cards.html items=cases %}
+<ul>
+<li><a href="{{ '/troubleshooting/ec2-oom/' | relative_url }}">EC2 멈춤, 원인은 OOM Killer</a> 동시 실행 수를 16에서 2로 낮춰 해결</li>
+<li><a href="{{ '/troubleshooting/db-index/' | relative_url }}">운영 DB 조회 8.07초에서 0.07초로</a> 복합 인덱스로 타임아웃 해결</li>
+</ul>
+<p><a href="{{ '/troubleshooting/' | relative_url }}">트러블슈팅 5건 전체 보기</a></p>
 
 <h2>수강</h2>
 <table class="news">
