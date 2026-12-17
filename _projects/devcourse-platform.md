@@ -2,10 +2,17 @@
 layout: page
 order: 2
 title: 농수산물 가격 비교 대시보드 인프라
-description: 데브코스 최종 프로젝트 AWS 인프라 구축
+description: AWS 인프라 구축과 인스턴스 자동 기동. 최종 프로젝트 8팀 중 2위
 image: devcourse-aws.svg
 keywords: AWS | EC2 | RDS | Athena | Lambda
 ---
+## 한눈에 보기
+
+- **문제** 팀이 로컬에서 검증한 데이터 파이프라인을 올릴 AWS 환경이 필요했습니다. 비용 때문에 멈추는 EC2와 RDS를 매일 손으로 켜야 했습니다.
+- **한 일** EC2, RDS, S3, Athena로 환경을 구축하고 인스턴스를 자동으로 켜는 Lambda를 만들었습니다.
+- **결과** 파이프라인이 매일 자동으로 돌고 대시보드가 RDS를 조회합니다. 최종 프로젝트는 8팀 중 2위였습니다.
+- **내 역할** AWS 인프라 구축, Streamlit 환경과 공통 레이아웃. ETL과 ELT, dbt, 대시보드 화면, CI/CD는 팀원이 맡았습니다.
+
 ## 1. 프로젝트 요약
 
 | 항목 | 내용 |
