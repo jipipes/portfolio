@@ -32,5 +32,5 @@ keywords: IaC | GitOps
 
 ## 개선점
 
-- 내부 도구 화면에 사용자 단위 인증이 없음. OAuth2 Proxy 설계와 dev 배포 구성 PR 작성까지 진행
+- 내부 도구의 접근 제어 강화. OAuth2 Proxy 도입 설계와 dev 배포 구성 PR 작성까지 진행
 - 골드 서빙 DB의 RDS 이전

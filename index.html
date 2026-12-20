@@ -41,7 +41,7 @@ title: Portfolio
 <li>기존의 테이블별, 날짜별 상태 관리를 그대로 쓸 수 있음</li>
 <li>별도 개발 없이 운영 기능을 제공. 실행 이력 화면, 날짜별 재처리, 표에 붙이는 데이터 검사를 기본으로 지원하며 Prefect는 백필과 검사를 직접 구현해야 했음</li>
 <li>전사가 개발 중인 AWS 환경에 맞출 수 있음</li>
-<li>비용이 현재보다 크게 늘지 않음</li>
+<li>비용이 현재 수준에서 크게 늘지 않을 것으로 판단</li>
 </ul>
 <p>기존 스크립트를 자산 단위로 다시 정의해야 하는 이관 부담은 있었습니다.</p>
 <p>실행은 기존 EKS의 데이터 전용 노드에서 합니다. 회사가 서비스를 ECS에서 EKS로 옮기는 중이어서 DevOps 표준에 맞췄고 상주 ECS의 비용과 AWS Batch 연동 제약도 고려했습니다.</p>
@@ -50,10 +50,13 @@ title: Portfolio
 <figure><img src="{{ '/assets/img/gitops.svg' | relative_url }}" alt="이미지 게시와 배포 흐름"><figcaption>Actions는 클러스터에 직접 배포하지 않음</figcaption></figure>
 <p>AWS 자원은 Pulumi로, 환경별 배포 구성은 Helm과 Kustomize로 코드화했습니다. PR이 머지되면 GitHub Actions가 이미지를 ECR에 올리고 Flux가 새 태그를 감지해 EKS에 반영합니다. 게시 전에 Dagster 정의를 실제로 불러 보는 검증을 넣었습니다. <a href="{{ '/troubleshooting/gitops/' | relative_url }}">데이터 실행 환경의 코드화와 Git 배포</a></p>
 
-<h4>운영 상태 조회와 장애 감지</h4>
+<h4>운영 상태 조회와 권한 분리</h4>
 <figure><img src="{{ '/assets/img/roles.svg' | relative_url }}" alt="조회 경로와 쓰기 경로의 분리"><figcaption>파란 선은 조회, 빨간 선은 쓰기</figcaption></figure>
+<p>팀원은 개발 접속 정보만 받아 운영 상태를 볼 수 없었습니다. 기존 운영 계정은 쓰기 권한이 있어 나눠 줄 수 없었고 공용 클러스터에는 Grafana를 따로 올릴 수도 없었습니다. 조회 전용 DB 역할과 로컬 Grafana 실행 스크립트를 만들어 쓰기 권한 없이 같은 화면을 보게 했습니다. 조회 전용 역할로 쓰기를 시도하면 거부되는 것까지 확인했습니다. <a href="{{ '/troubleshooting/readonly-grafana/' | relative_url }}">쓰기 권한 없는 운영 화면 공유</a></p>
+
+<h4>장애 감지와 재시도</h4>
+<p>게이트웨이 502 한 번에 골드 적재가 0.8초 만에 끝나 하루치 데이터가 비었습니다. 수동 재적재로 복구한 뒤 일시 오류는 재시도하고 쿼리 오류는 바로 실패시키는 공통 재시도 모듈을 만들었습니다. 재실행해도 결과가 같도록 기록은 키 기준 upsert로 바꿨습니다.</p>
 <p>실행 실패, 검사 실패, 누락, 완료 지연, 정체를 구분하는 감시 센서를 만들어 Slack으로 알립니다. 실행 기록에는 Run별 최대 메모리 사용량을 남기고 브론즈 Job에는 최대 실행 시간 1시간을 두었습니다. <a href="{{ '/troubleshooting/alerting/' | relative_url }}">누락과 정체까지 잡아내는 감시 센서</a></p>
-<p>팀원은 개발 접속 정보만 받아 운영 상태를 볼 수 없었습니다. 조회 전용 DB 역할과 로컬 Grafana 실행 스크립트를 만들어 쓰기 권한 없이 같은 화면을 보게 했습니다. <a href="{{ '/troubleshooting/readonly-grafana/' | relative_url }}">쓰기 권한 없는 운영 화면 공유</a></p>
 <p><a href="{{ '/projects/fanding-data-infra/' | relative_url }}">아키텍처, 구축 과정, 회고 전체 보기</a></p>
 
 <h2>팀 프로젝트</h2>
@@ -63,7 +66,7 @@ title: Portfolio
 <div style="flex:1 1 320px"><figure><a href="{{ '/projects/devcourse-platform/' | relative_url }}"><img src="{{ '/assets/img/devcourse-aws.svg' | relative_url }}" alt="데브코스 AWS 구성도"></a></figure></div>
 <div style="flex:1 1 300px">
 <ul>
-<li><strong>내 역할</strong> AWS 인프라 구축. 데이터 변환용 EC2와 대시보드용 EC2, RDS, S3, Athena를 VPC 안에 구성했습니다.</li>
+<li><strong>내 역할</strong> AWS 인프라 구축. VPC 안에 데이터 변환용 EC2와 대시보드용 EC2, RDS를 구성하고 S3, Glue Data Catalog, Athena와 연동했습니다.</li>
 <li><strong>자동화</strong> 비용 때문에 멈추는 EC2와 RDS를 매일 손으로 켜야 했습니다. EventBridge와 Lambda로 매일 09:01에 자동으로 켜지게 만들었습니다.</li>
 <li><strong>장애</strong> Airflow를 올린 EC2가 통째로 멈춘 원인을 커널 로그로 찾았습니다. <a href="{{ '/troubleshooting/ec2-oom/' | relative_url }}">EC2 멈춤, 원인은 OOM Killer</a></li>
 </ul>
