@@ -6,7 +6,7 @@ title: Portfolio
 <p class="desc">인프라 시스템 엔지니어</p>
 <div class="profile"><div class="txt">
 <p class="lead">데이터 파이프라인을 운영하며 작업이 멈추는 원인을 추적하는 과정에서 서버와 인프라에 관심을 갖게 되었습니다.</p>
-<p>Linux 서버의 메모리 부족 문제를 해결했고 Kubernetes 기반 실행 환경을 구축하며 배포와 장애 감지를 자동화해 왔습니다.</p>
+<p>Linux 서버의 메모리 부족 문제를 해결하고 Kubernetes 기반 실행 환경을 구축하며 배포와 장애 감지를 자동화해 왔습니다.</p>
 <table class="facts">
 <tr><td>Linux 장애 대응</td><td>커널 로그 분석, 메모리 부족 확인, Celery 동시 실행 수 조정</td></tr>
 <tr><td>운영 자동화</td><td>Shell 기반 운영 조회 환경 표준화, Python 장애 감시와 재시도</td></tr>
@@ -20,16 +20,23 @@ title: Portfolio
 
 <h2>실무 경험</h2>
 <h3>EKS 기반 데이터 파이프라인 실행 환경 구축 및 운영 자동화</h3>
-<p class="meta">팬딩 AI&amp;DATA팀 인턴 | 2026.09 ~ 2026.12 | Dagster | EKS | Pulumi | Flux | S3</p>
+<p class="meta">팬딩 AI&amp;DATA팀 | 데이터 인프라 구축 | 2026.09 ~ 2026.12 | Dagster | EKS | Pulumi | Flux | S3</p>
 <div style="display:flex;gap:30px;flex-wrap:wrap">
 <div style="flex:1 1 300px"><p><strong>문제</strong></p>
 <p>실행이 시간대별로 정해 둔 스케줄이나 사람의 수동 실행에 의존했습니다. 앞 단계가 실패해도 뒤 단계가 그대로 돌았고 누군가 쿼리를 해 봐야 문제를 알 수 있었습니다. 공용 작업 환경의 메모리 초과로 정기 실행이 실패하기도 했고 설정을 바꾸려면 매번 별도 요청이 필요했습니다.</p></div>
-<div style="flex:1 1 300px"><p><strong>내 역할과 결과</strong></p>
+<div style="flex:1 1 300px"><p><strong>담당 업무</strong></p>
 <ul>
-<li>요구사항 정리, 설계, 코드와 변경 PR 작성</li>
-<li>기존 EKS 안에 데이터 전용 실행 환경을 구성했습니다.</li>
-<li>브론즈, 실버, 골드 단계가 운영 환경에서 돌고 있습니다.</li>
-<li>감시 센서는 dev에서 일부러 낸 실패를 약 70초 만에 감지했습니다.</li>
+<li>데이터 인프라 요구사항 정의와 실행 환경 설계</li>
+<li>AWS 자원과 Kubernetes 배포 구성 코드 작성</li>
+<li>CI/CD 파이프라인 구성과 장애 감시 로직 구현</li>
+<li>인프라 변경 PR 작성과 동작 검증</li>
+</ul>
+<p><strong>주요 결과</strong></p>
+<ul>
+<li>기존 EKS에 데이터 전용 작업 실행 환경 구축</li>
+<li>원본 적재부터 서비스용 데이터 생성까지 전 단계 운영 실행</li>
+<li>장애 감지 로직의 경계 조건 테스트 35건 통과</li>
+<li>개발 환경에서 일부러 낸 작업 실패를 약 70초 만에 감지</li>
 </ul></div>
 </div>
 <figure><a href="{{ '/projects/fanding-data-infra/' | relative_url }}"><img src="{{ '/assets/img/data-infra.svg' | relative_url }}" alt="데이터 인프라 구조도"></a><figcaption>실선은 데이터 흐름, 점선은 실행 제어와 알림</figcaption></figure>
@@ -51,7 +58,7 @@ title: Portfolio
 
 <h4>운영 조회 환경과 권한 분리</h4>
 <figure><img src="{{ '/assets/img/roles.svg' | relative_url }}" alt="조회 경로와 쓰기 경로의 분리"><figcaption>파란 선은 조회, 빨간 선은 쓰기</figcaption></figure>
-<p>팀원은 개발 접속 정보만 받아 운영 상태를 볼 수 없었습니다. 기존 운영 계정은 쓰기 권한이 있어 나눠 줄 수 없었고 공용 클러스터에는 Grafana를 따로 올릴 수도 없었습니다. 조회 전용 DB 역할과 로컬 Grafana 실행 스크립트를 만들어 쓰기 권한 없이 같은 화면을 보게 했습니다. 조회 전용 역할로 쓰기를 시도하면 거부되는 것까지 확인했습니다. <a href="{{ '/troubleshooting/readonly-grafana/' | relative_url }}">쓰기 권한 없는 운영 화면 공유</a></p>
+<p>팀원은 개발 환경의 접속 정보만 가지고 있어 운영 환경의 실행 상태를 직접 볼 수 없었습니다. 기존 운영 DB 계정에는 쓰기 권한이 있어 그대로 나눠 줄 수 없었습니다. 그래서 조회 전용 DB 역할을 만들고 Shell 스크립트로 접속 정보 설정과 Grafana 컨테이너 실행을 표준화했습니다. 상시 운영 서버 없이 팀원이 각자 로컬에서 같은 대시보드를 쓰는 방식입니다. 조회 전용 역할로 쓰기를 시도하면 거부되는 것까지 확인했습니다. <a href="{{ '/troubleshooting/readonly-grafana/' | relative_url }}">쓰기 권한 없는 운영 화면 공유</a></p>
 
 <h4>장애 감지와 일시적 오류 재시도</h4>
 <p>게이트웨이 502 한 번에 골드 적재가 0.8초 만에 끝나 하루치 데이터가 비었습니다. 수동 재적재로 복구한 뒤 일시 오류는 재시도하고 쿼리 오류는 바로 실패시키는 공통 재시도 모듈을 만들었습니다. 재실행해도 결과가 같도록 기록은 키 기준 upsert로 바꿨습니다.</p>
@@ -59,16 +66,17 @@ title: Portfolio
 <p><a href="{{ '/projects/fanding-data-infra/' | relative_url }}">아키텍처, 구축 과정, 회고 전체 보기</a></p>
 
 <h2>팀 프로젝트</h2>
-<h3>AWS 기반 농수산물 가격 데이터 플랫폼 인프라 구축</h3>
+<h3>AWS 기반 농수산물 가격 데이터 파이프라인과 대시보드 인프라 구축</h3>
 <p class="meta">프로그래머스 데브코스 최종 프로젝트 | 4인 팀 | 2025.11 ~ 2026.01 | 8팀 중 2위</p>
 <div style="display:flex;gap:30px;flex-wrap:wrap;align-items:flex-start">
 <div style="flex:1 1 320px"><figure><a href="{{ '/projects/devcourse-platform/' | relative_url }}"><img src="{{ '/assets/img/devcourse-aws.svg' | relative_url }}" alt="데브코스 AWS 구성도"></a></figure></div>
 <div style="flex:1 1 300px">
-<ul>
-<li><strong>내 역할</strong> AWS 인프라 구축. VPC 안에 데이터 변환용 EC2와 대시보드용 EC2, RDS를 구성하고 S3, Glue Data Catalog, Athena와 연동했습니다.</li>
-<li><strong>자동화</strong> 비용 때문에 멈추는 EC2와 RDS를 매일 손으로 켜야 했습니다. EventBridge와 Lambda로 매일 09:01에 자동으로 켜지게 만들었습니다.</li>
-<li><strong>장애</strong> Airflow를 올린 EC2가 통째로 멈춘 원인을 커널 로그로 찾았습니다. <a href="{{ '/troubleshooting/ec2-oom/' | relative_url }}">EC2 메모리 부족에 따른 Airflow 워커 종료 분석 및 복구</a></li>
-</ul>
+<p><strong>AWS 인프라 구축</strong></p>
+<p>VPC 안에 데이터 변환용 EC2와 대시보드용 EC2, RDS를 구성하고 S3, Glue Data Catalog, Athena와 연동했습니다.</p>
+<p><strong>인스턴스 기동 자동화</strong></p>
+<p>비용 때문에 멈추는 EC2와 RDS를 매일 손으로 켜야 했습니다. EventBridge와 Lambda로 매일 09:01에 자동으로 켜지게 만들었습니다.</p>
+<p><strong>Linux 메모리 장애 대응</strong></p>
+<p>Airflow를 올린 EC2가 통째로 멈춘 원인을 커널 로그로 찾았습니다. <a href="{{ '/troubleshooting/ec2-oom/' | relative_url }}">EC2 메모리 부족에 따른 Airflow 워커 종료 분석 및 복구</a></p>
 <p><a href="{{ '/projects/devcourse-platform/' | relative_url }}">전체 내용 보기</a></p></div>
 </div>
 
