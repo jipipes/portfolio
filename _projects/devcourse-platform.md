@@ -2,7 +2,7 @@
 layout: page
 order: 2
 title: 농수산물 가격 대시보드 인프라 구축
-description: AWS 인프라 구축 및 이관과 인스턴스 자동 기동. 최종 프로젝트 8팀 중 2위
+description: AWS 인프라 구축과 인스턴스 자동 기동. 최종 프로젝트 8팀 중 2위
 image: devcourse-aws.svg
 keywords: AWS | EC2 | RDS | Athena | Lambda
 ---
@@ -22,7 +22,7 @@ keywords: AWS | EC2 | RDS | Athena | Lambda
 
 **내 역할**
 
-AWS 인프라 관리자 (구축 및 이관). Streamlit 환경과 공통 레이아웃 구성
+AWS 인프라 관리자. Streamlit 환경과 공통 레이아웃 구성
 
 ## 개요와 담당 범위
 
@@ -31,7 +31,7 @@ AWS 인프라 관리자 (구축 및 이관). Streamlit 환경과 공통 레이�
 | 기간 | 2025.11 ~ 2026.01 |
 | 과정 | 프로그래머스 데이터 엔지니어링 데브코스 7기 최종 프로젝트, 4인 팀 |
 | 주제 | KAMIS 농수산물 가격을 수집해 유통 채널, 지역, 계절별로 비교하는 대시보드 |
-| 담당 | AWS 인프라 관리자 (구축 및 이관). Streamlit 환경과 공통 레이아웃 구성 |
+| 담당 | AWS 인프라 관리자. Streamlit 환경과 공통 레이아웃 구성 |
 | 기술 | EC2, VPC, S3, Glue Data Catalog, Athena, RDS, Lambda, EventBridge, CloudWatch, Docker |
 
 제공되는 AWS 자원의 비용과 기간 제약 때문에 팀의 ETL과 ELT 로직은 로컬(Docker, MinIO)에서 먼저 end-to-end로 검증했습니다. 저는 이 로직을 올릴 AWS 환경을 만들었습니다.
