@@ -14,13 +14,13 @@ title: Portfolio
 <tr><td>모니터링</td><td>Grafana 운영 조회 환경, Slack 장애 알림, CloudWatch</td></tr>
 </table>
 </div><div class="side">{% if site.show_photo %}<img class="avatar" src="{{ '/assets/img/profile.jpg' | relative_url }}" alt="정수진">{% endif %}<b>이메일</b>soojin.jeong.work@gmail.com
-<b>경력</b>팬딩 AI&amp;DATA팀 AI Product Engineer 인턴<br>2026.07 ~ 2026.12
+<b>경력</b>팬딩 AI&amp;DATA팀<br>AI Product Engineer 인턴<br>2026.07 ~ 2026.12
 <b>학력</b>한국외국어대학교 국제통상학과<br>2020.03 ~ 2026.08 졸업
 <b>자격 및 어학</b>TOEIC 880 (2026.09)<br>SQLD (2024.04)<br>ADsP (2024.03)</div></div>
 
 <h2>실무 경험</h2>
 <h3>EKS 기반 데이터 파이프라인 실행 환경 구축 및 운영 자동화</h3>
-<p class="meta">팬딩 AI&amp;DATA팀 | 데이터 인프라 구축 | 2026.09 ~ 2026.12 | Dagster | EKS | Pulumi | Flux | S3</p>
+<p class="meta">팬딩 AI&amp;DATA팀 | 2026.09 ~ 2026.12<br>Dagster, EKS, Pulumi, Flux, S3</p>
 <p><strong>배경</strong></p>
 <p>공용 실행 환경의 메모리 제약으로 정기 작업이 실패했고 데이터 누락 여부는 직접 쿼리해야 알 수 있었습니다. 그래서 기존 EKS에 데이터 전용 실행 환경을 설계했습니다.</p>
 <p><strong>담당 업무</strong></p>
@@ -33,8 +33,8 @@ title: Portfolio
 <figure><a href="{{ '/projects/fanding-data-infra/' | relative_url }}"><img src="{{ '/assets/img/data-infra.svg' | relative_url }}" alt="데이터 인프라 구조도"></a><figcaption>실선은 데이터 흐름, 점선은 실행 제어와 알림</figcaption></figure>
 <div class="stats">
 <div><b>전 단계 운영</b><span>원본 적재부터 서비스용 데이터 생성까지</span></div>
-<div><b>35건</b><span>장애 감지 경계 조건 테스트 통과</span></div>
-<div><b>약 70초</b><span>개발 환경에서 일부러 낸 작업 실패 감지</span></div>
+<div><b>35건</b><span>장애 감지 로직 경계 조건 테스트 통과</span></div>
+<div><b>약 70초</b><span>개발 환경에서 재현한 작업 실패 감지</span></div>
 </div>
 <p><strong>주요 구현</strong></p>
 <ul>
@@ -45,7 +45,7 @@ title: Portfolio
 <p><a href="{{ '/projects/fanding-data-infra/' | relative_url }}">선택 근거, 구축 과정, 회고 전체 보기</a></p>
 
 <h2>팀 프로젝트</h2>
-<h3>AWS 기반 농수산물 가격 데이터 파이프라인과 대시보드 인프라 구축</h3>
+<h3>농수산물 가격 대시보드 인프라 구축</h3>
 <p class="meta">프로그래머스 데브코스 최종 프로젝트 | 4인 팀 | 2025.11 ~ 2026.01 | 8팀 중 2위</p>
 <div style="display:flex;gap:30px;flex-wrap:wrap;align-items:flex-start">
 <div style="flex:1 1 320px"><figure><a href="{{ '/projects/devcourse-platform/' | relative_url }}"><img src="{{ '/assets/img/devcourse-aws.svg' | relative_url }}" alt="데브코스 AWS 구성도"></a></figure></div>
@@ -53,7 +53,7 @@ title: Portfolio
 <p><strong>AWS 인프라 구축</strong></p>
 <p>VPC 안에 데이터 변환용 EC2와 대시보드용 EC2, RDS를 구성하고 S3, Glue Data Catalog, Athena와 연동했습니다.</p>
 <p><strong>인스턴스 기동 자동화</strong></p>
-<p>비용 때문에 멈추는 EC2와 RDS를 매일 손으로 켜야 했습니다. EventBridge와 Lambda로 매일 09:01에 자동으로 켜지게 만들었습니다.</p>
+<p>비용 절감을 위해 중지해 둔 EC2와 RDS를 매일 수동으로 시작해야 했습니다. EventBridge와 Lambda를 활용해 매일 오전 9시 1분에 자동으로 기동하도록 구성했습니다.</p>
 <p><strong>Linux 메모리 장애 대응</strong></p>
 <p>Airflow를 올린 EC2가 통째로 멈춘 원인을 커널 로그로 찾았습니다. <a href="{{ '/troubleshooting/ec2-oom/' | relative_url }}">EC2 메모리 부족에 따른 Airflow 워커 종료 분석 및 복구</a></p>
 <p><a href="{{ '/projects/devcourse-platform/' | relative_url }}">전체 내용 보기</a></p></div>

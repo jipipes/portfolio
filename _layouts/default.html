@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{% if page.url == "/" %}Portfolio{% else %}{{ page.title }} - 정수진{% endif %}</title>
 <meta name="description" content="{{ page.description | default: site.description }}">
-<link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.github.build_revision | default: site.time | date: '%s' }}">
 </head>
 <body>
 <header class="nav"><div class="in">

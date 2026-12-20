@@ -1,7 +1,7 @@
 ---
 layout: page
 order: 2
-title: AWS 기반 농수산물 가격 데이터 파이프라인과 대시보드 인프라 구축
+title: 농수산물 가격 대시보드 인프라 구축
 description: AWS 인프라 구축과 인스턴스 자동 기동. 최종 프로젝트 8팀 중 2위
 image: devcourse-aws.svg
 keywords: AWS | EC2 | RDS | Athena | Lambda
@@ -10,7 +10,7 @@ keywords: AWS | EC2 | RDS | Athena | Lambda
 
 **문제**
 
-팀이 로컬에서 검증한 데이터 파이프라인을 올릴 AWS 환경이 필요했습니다. 비용 때문에 멈추는 EC2와 RDS를 매일 손으로 켜야 했습니다.
+팀이 로컬에서 검증한 데이터 파이프라인을 올릴 AWS 환경이 필요했습니다. 비용 절감을 위해 중지해 둔 EC2와 RDS를 매일 수동으로 시작해야 했습니다.
 
 **한 일**
 
