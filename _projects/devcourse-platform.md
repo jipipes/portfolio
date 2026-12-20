@@ -2,7 +2,7 @@
 layout: page
 order: 2
 title: 농수산물 가격 대시보드 인프라 구축
-description: AWS 인프라 구축과 인스턴스 자동 기동. 최종 프로젝트 8팀 중 2위
+description: AWS 인프라 구축 및 이관과 인스턴스 자동 기동. 최종 프로젝트 8팀 중 2위
 image: devcourse-aws.svg
 keywords: AWS | EC2 | RDS | Athena | Lambda
 ---
@@ -10,11 +10,11 @@ keywords: AWS | EC2 | RDS | Athena | Lambda
 
 **문제**
 
-팀이 로컬에서 검증한 데이터 파이프라인을 올릴 AWS 환경이 필요했습니다. 비용 절감을 위해 중지해 둔 EC2와 RDS를 매일 수동으로 시작해야 했습니다.
+제공되는 AWS 자원에는 비용과 기간 제약이 있었습니다. 그래서 클라우드에서 만들며 개발하지 않고 로컬에서 먼저 end-to-end로 검증한 뒤 AWS로 이관하기로 했습니다. 이관할 AWS 환경이 필요했고 비용 절감을 위해 중지해 둔 EC2와 RDS를 매일 수동으로 시작해야 했습니다.
 
 **한 일**
 
-EC2, RDS, S3, Athena로 환경을 구축하고 인스턴스를 자동으로 켜는 Lambda를 만들었습니다.
+로컬에서 검증한 파이프라인을 올릴 환경을 EC2, RDS, S3, Athena로 구축하고 인스턴스를 자동으로 켜는 Lambda를 만들었습니다.
 
 **결과**
 
@@ -22,7 +22,7 @@ EC2, RDS, S3, Athena로 환경을 구축하고 인스턴스를 자동으로 켜�
 
 **내 역할**
 
-AWS 인프라 구축, Streamlit 환경과 공통 레이아웃. ETL과 ELT, dbt, 대시보드 화면, CI/CD는 팀원이 맡았습니다.
+AWS 인프라 관리자 (구축 및 이관). Streamlit 환경과 공통 레이아웃 구성
 
 ## 개요와 담당 범위
 
@@ -31,11 +31,10 @@ AWS 인프라 구축, Streamlit 환경과 공통 레이아웃. ETL과 ELT, dbt, 
 | 기간 | 2025.11 ~ 2026.01 |
 | 과정 | 프로그래머스 데이터 엔지니어링 데브코스 7기 최종 프로젝트, 4인 팀 |
 | 주제 | KAMIS 농수산물 가격을 수집해 유통 채널, 지역, 계절별로 비교하는 대시보드 |
-| 담당 | AWS 인프라 구축, Streamlit 환경과 공통 레이아웃 구성 |
-| 팀원 담당 | ETL과 ELT 로직, dbt 모델, 대시보드 화면, CI/CD |
+| 담당 | AWS 인프라 관리자 (구축 및 이관). Streamlit 환경과 공통 레이아웃 구성 |
 | 기술 | EC2, VPC, S3, Glue Data Catalog, Athena, RDS, Lambda, EventBridge, CloudWatch, Docker |
 
-팀의 ETL과 ELT 로직은 로컬(Docker, MinIO)에서 먼저 검증했습니다. 저는 이 로직을 올릴 AWS 환경을 만들었습니다.
+제공되는 AWS 자원의 비용과 기간 제약 때문에 팀의 ETL과 ELT 로직은 로컬(Docker, MinIO)에서 먼저 end-to-end로 검증했습니다. 저는 이 로직을 올릴 AWS 환경을 만들었습니다.
 
 ## AWS 아키텍처와 인프라 구성
 
@@ -61,8 +60,6 @@ Airflow와 dbt는 같은 EC2에서 각각 Docker 컨테이너로 돕니다. Airf
 - 데이터베이스: RDS PostgreSQL
 
 ## 인스턴스 기동 자동화와 모니터링
-
-배포 자동화(GitHub Actions)는 팀원이 만들었고, 배포 대상 서버의 접근 설정은 제가 맡았습니다.
 
 운영 자동화로는 인스턴스 자동 기동을 만들었습니다. 프로젝트 환경은 비용 때문에 21시, 01시, 05시, 09시에 인스턴스를 자동으로 멈췄습니다. 아침마다 EC2와 RDS를 손으로 켜야 했습니다.
 
@@ -96,7 +93,7 @@ Airflow와 dbt는 같은 EC2에서 각각 Docker 컨테이너로 돕니다. Airf
 | EC2 두 대 모두 t3.medium | 데이터 변환(Airflow)과 시각화(Streamlit) 서버의 메모리를 각각 확보하려고 |
 | RDS db.t3.micro | 프로젝트 규모와 마트의 조회 빈도를 따져 비용 대비 충분하다고 판단 |
 | Gold를 RDS에 한 번 더 적재 | 반복 조회에서 Athena가 느렸기 때문. 같은 쿼리 기준 PostgreSQL 약 0.1초 이내, Athena 약 1.5초 이내 |
-| 로컬에서 먼저 검증 | Glue와 Athena 같은 낯선 서비스를 올리기 전에 데이터 흐름을 익히고 설계 오류를 먼저 찾으려고 |
+| 로컬에서 먼저 검증 | 제공되는 AWS 자원의 비용과 기간 제약을 피하고 Glue와 Athena 같은 낯선 서비스를 올리기 전에 설계 오류를 먼저 찾으려고 |
 
 ### 대시보드 조회 지연: Athena에서 RDS로
 
