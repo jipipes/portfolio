@@ -23,7 +23,7 @@ title: Portfolio
 <p class="meta">팬딩 AI&amp;DATA팀 인턴 | 2026.09 ~ 2026.12 | Dagster | EKS | Pulumi | Flux | S3</p>
 <div style="display:flex;gap:30px;flex-wrap:wrap">
 <div style="flex:1 1 300px"><p><strong>문제</strong></p>
-<p>실행이 단계별 스케줄이나 사람의 수동 실행에 의존했습니다. 앞 단계가 실패해도 뒤 단계가 그대로 돌았고 누군가 쿼리를 해 봐야 문제를 알 수 있었습니다. 공용 작업 환경의 메모리 초과로 정기 실행이 실패하기도 했고 설정을 바꿀 때마다 DevOps에 요청해야 했습니다.</p></div>
+<p>실행이 시간대별로 정해 둔 스케줄이나 사람의 수동 실행에 의존했습니다. 앞 단계가 실패해도 뒤 단계가 그대로 돌았고 누군가 쿼리를 해 봐야 문제를 알 수 있었습니다. 공용 작업 환경의 메모리 초과로 정기 실행이 실패하기도 했고 설정을 바꾸려면 매번 별도 요청이 필요했습니다.</p></div>
 <div style="flex:1 1 300px"><p><strong>내 역할과 결과</strong></p>
 <ul>
 <li>요구사항 정리, 설계, 코드와 변경 PR 작성</li>
@@ -43,7 +43,7 @@ title: Portfolio
 <li>비용이 현재 수준에서 크게 늘지 않을 것으로 판단</li>
 </ul>
 <p>기존 스크립트를 자산 단위로 다시 정의해야 하는 이관 부담은 있었습니다.</p>
-<p>실행은 기존 EKS의 데이터 전용 노드에서 합니다. 회사가 서비스를 ECS에서 EKS로 옮기는 중이어서 DevOps 표준에 맞췄고 상주 ECS의 비용과 AWS Batch 연동 제약도 고려했습니다.</p>
+<p>실행은 기존 EKS의 데이터 전용 노드에서 합니다. 회사가 서비스를 ECS에서 EKS로 옮기는 중이어서 회사의 인프라 표준에 맞췄고 상주 ECS의 비용과 AWS Batch 연동 제약도 고려했습니다.</p>
 
 <h4>실행 환경 설계와 배포</h4>
 <figure><img src="{{ '/assets/img/gitops.svg' | relative_url }}" alt="이미지 게시와 배포 흐름"><figcaption>Actions는 클러스터에 직접 배포하지 않음</figcaption></figure>
