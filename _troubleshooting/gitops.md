@@ -23,7 +23,7 @@ keywords: IaC | GitOps
 ## 한 일
 
 - Pulumi로 AWS 자원(S3, ECR, IAM)을, Helm과 Kustomize로 환경별 배포 구성을 코드로 정의
-- GitHub Actions로 dev와 main 브랜치별 ECR 이미지 게시 워크플로우 작성, 베이스 이미지는 digest로 고정
+- GitHub Actions로 dev와 main 브랜치별 ECR 이미지 게시 워크플로우 작성. AWS 인증은 OIDC, 베이스 이미지는 digest로 고정
 - 게시 전에 Dagster 정의를 실제로 로딩하는 검증 단계 추가
 - 인프라와 배포 변경 절차, dev에서 main으로의 승격 규칙, 인프라 요청 방법을 문서로 정리
 - 컨테이너를 non-root로 전환하고 CI의 권한 오류(root 소유 폴더에 쓰기 불가) 수정
