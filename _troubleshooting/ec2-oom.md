@@ -1,8 +1,8 @@
 ---
 layout: page
 order: 1
-title: EC2 멈춤, 원인은 OOM Killer
-description: free와 dmesg로 OOM Killer를 확인하고 동시 실행 수를 16에서 2로 조정
+title: EC2 메모리 부족에 따른 Airflow 워커 종료 분석 및 복구
+description: 커널 로그로 메모리 부족을 확인하고 Celery 동시 실행 수를 16에서 2로 조정
 image: oom.svg
 keywords: Linux | AWS EC2
 ---

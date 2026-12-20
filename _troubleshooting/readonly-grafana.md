@@ -1,5 +1,6 @@
 ---
 layout: page
+hidden: true
 order: 4
 title: 쓰기 권한 없는 운영 화면 공유
 description: 조회 전용 DB 역할과 Shell 스크립트로 팀이 같은 화면을 확인

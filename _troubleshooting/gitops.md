@@ -1,5 +1,6 @@
 ---
 layout: page
+hidden: true
 order: 5
 title: 데이터 실행 환경의 코드화와 Git 배포
 description: Pulumi, GitHub Actions, Flux 흐름 안에서 구성 정의와 이미지 게시 담당

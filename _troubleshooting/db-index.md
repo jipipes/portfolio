@@ -1,8 +1,8 @@
 ---
 layout: page
-order: 2
-title: 운영 DB 조회 8.07초에서 0.07초로
-description: 타임아웃 원인을 인덱스 구조에서 찾아 복합 인덱스로 해결
+order: 4
+title: 운영 DB 조회 타임아웃 개선
+description: 타임아웃 원인을 인덱스 구조에서 찾아 복합 인덱스로 해결. 같은 조회 8.07초에서 0.07초
 image: index.svg
 keywords: PostgreSQL | 원인 분석
 ---

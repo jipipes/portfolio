@@ -5,14 +5,13 @@ title: Portfolio
 <h1 class="post-title">정수진</h1>
 <p class="desc">인프라 시스템 엔지니어</p>
 <div class="profile"><div class="txt">
-<p class="lead">메모리가 모자라 데이터 작업이 멈췄습니다. 그래서 그 작업이 돌아가는 환경부터 새로 설계했습니다.</p>
-<p>이제는 그 환경을 떠받치는 Linux 서버와 네트워크까지 다루고 싶습니다.</p>
+<p class="lead">데이터 파이프라인이 멈추는 원인을 찾고 같은 문제가 반복되지 않도록 실행 환경과 운영 방식을 고쳐 왔습니다.</p>
+<p>팬딩에서는 기존 EKS에 데이터 전용 실행 환경을 설계하고 배포와 장애 감지를 자동화했습니다. 팀 프로젝트에서는 Linux 커널 로그로 EC2의 메모리 부족 원인을 추적하고 워크플로우를 복구했습니다.</p>
 <table class="facts">
-<tr><td>Linux</td><td>커널 로그와 메모리 지표로 서버 장애 원인 추적</td></tr>
-<tr><td>자동화</td><td>Shell, Python으로 운영 점검 스크립트, 감시 센서, 재시도 로직 작성</td></tr>
-<tr><td>모니터링</td><td>Grafana, Slack 알림, CloudWatch</td></tr>
-<tr><td>IaC와 배포</td><td>Pulumi, Helm, Kustomize, GitHub Actions, Flux</td></tr>
-<tr><td>클라우드</td><td>AWS(EC2, VPC, IAM, S3, RDS), Kubernetes 워크로드 운영</td></tr>
+<tr><td>Linux 장애 대응</td><td>커널 로그 분석, 메모리 부족 확인, Celery 동시 실행 수 조정</td></tr>
+<tr><td>운영 자동화</td><td>Shell 기반 운영 조회 환경 표준화, Python 장애 감시와 재시도</td></tr>
+<tr><td>인프라 구축</td><td>AWS 자원 코드화, EKS 기반 작업 실행 환경 구성</td></tr>
+<tr><td>모니터링</td><td>Grafana 운영 조회 환경, Slack 장애 알림, CloudWatch</td></tr>
 </table>
 </div><div class="side">{% if site.show_photo %}<img class="avatar" src="{{ '/assets/img/profile.jpg' | relative_url }}" alt="정수진">{% endif %}<b>이메일</b>soojin.jeong.work@gmail.com
 <b>경력</b>팬딩 AI&amp;DATA팀 인턴<br>2026.07 ~ 2026.12
@@ -20,7 +19,7 @@ title: Portfolio
 <b>자격 및 어학</b>TOEIC 880 (2026.09)<br>SQLD (2024.04)<br>ADsP (2024.03)</div></div>
 
 <h2>실무 경험</h2>
-<h3>데이터 파이프라인 전용 실행 환경 구축</h3>
+<h3>EKS 기반 데이터 파이프라인 실행 환경 구축 및 운영 자동화</h3>
 <p class="meta">팬딩 AI&amp;DATA팀 인턴 | 2026.09 ~ 2026.12 | Dagster | EKS | Pulumi | Flux | S3</p>
 <div style="display:flex;gap:30px;flex-wrap:wrap">
 <div style="flex:1 1 300px"><p><strong>문제</strong></p>
@@ -50,17 +49,17 @@ title: Portfolio
 <figure><img src="{{ '/assets/img/gitops.svg' | relative_url }}" alt="이미지 게시와 배포 흐름"><figcaption>Actions는 클러스터에 직접 배포하지 않음</figcaption></figure>
 <p>AWS 자원은 Pulumi로, 환경별 배포 구성은 Helm과 Kustomize로 코드화했습니다. PR이 머지되면 GitHub Actions가 이미지를 ECR에 올리고 Flux가 새 태그를 감지해 EKS에 반영합니다. 게시 전에 Dagster 정의를 실제로 불러 보는 검증을 넣었습니다. <a href="{{ '/troubleshooting/gitops/' | relative_url }}">데이터 실행 환경의 코드화와 Git 배포</a></p>
 
-<h4>운영 상태 조회와 권한 분리</h4>
+<h4>운영 조회 환경과 권한 분리</h4>
 <figure><img src="{{ '/assets/img/roles.svg' | relative_url }}" alt="조회 경로와 쓰기 경로의 분리"><figcaption>파란 선은 조회, 빨간 선은 쓰기</figcaption></figure>
 <p>팀원은 개발 접속 정보만 받아 운영 상태를 볼 수 없었습니다. 기존 운영 계정은 쓰기 권한이 있어 나눠 줄 수 없었고 공용 클러스터에는 Grafana를 따로 올릴 수도 없었습니다. 조회 전용 DB 역할과 로컬 Grafana 실행 스크립트를 만들어 쓰기 권한 없이 같은 화면을 보게 했습니다. 조회 전용 역할로 쓰기를 시도하면 거부되는 것까지 확인했습니다. <a href="{{ '/troubleshooting/readonly-grafana/' | relative_url }}">쓰기 권한 없는 운영 화면 공유</a></p>
 
-<h4>장애 감지와 재시도</h4>
+<h4>장애 감지와 일시적 오류 재시도</h4>
 <p>게이트웨이 502 한 번에 골드 적재가 0.8초 만에 끝나 하루치 데이터가 비었습니다. 수동 재적재로 복구한 뒤 일시 오류는 재시도하고 쿼리 오류는 바로 실패시키는 공통 재시도 모듈을 만들었습니다. 재실행해도 결과가 같도록 기록은 키 기준 upsert로 바꿨습니다.</p>
-<p>실행 실패, 검사 실패, 누락, 완료 지연, 정체를 구분하는 감시 센서를 만들어 Slack으로 알립니다. 실행 기록에는 Run별 최대 메모리 사용량을 남기고 브론즈 Job에는 최대 실행 시간 1시간을 두었습니다. <a href="{{ '/troubleshooting/alerting/' | relative_url }}">누락과 정체까지 잡아내는 감시 센서</a></p>
+<p>실행 실패, 검사 실패, 누락, 완료 지연, 정체를 구분하는 감시 센서를 만들어 Slack으로 알립니다. 실행 기록에는 Run별 최대 메모리 사용량을 남기고 브론즈 Job에는 최대 실행 시간 1시간을 두었습니다. <a href="{{ '/troubleshooting/alerting/' | relative_url }}">실행 누락과 정체를 구분하는 장애 감시 자동화</a></p>
 <p><a href="{{ '/projects/fanding-data-infra/' | relative_url }}">아키텍처, 구축 과정, 회고 전체 보기</a></p>
 
 <h2>팀 프로젝트</h2>
-<h3>농수산물 가격 비교 대시보드 인프라</h3>
+<h3>AWS 기반 농수산물 가격 데이터 플랫폼 인프라 구축</h3>
 <p class="meta">프로그래머스 데브코스 최종 프로젝트 | 4인 팀 | 2025.11 ~ 2026.01 | 8팀 중 2위</p>
 <div style="display:flex;gap:30px;flex-wrap:wrap;align-items:flex-start">
 <div style="flex:1 1 320px"><figure><a href="{{ '/projects/devcourse-platform/' | relative_url }}"><img src="{{ '/assets/img/devcourse-aws.svg' | relative_url }}" alt="데브코스 AWS 구성도"></a></figure></div>
@@ -68,17 +67,17 @@ title: Portfolio
 <ul>
 <li><strong>내 역할</strong> AWS 인프라 구축. VPC 안에 데이터 변환용 EC2와 대시보드용 EC2, RDS를 구성하고 S3, Glue Data Catalog, Athena와 연동했습니다.</li>
 <li><strong>자동화</strong> 비용 때문에 멈추는 EC2와 RDS를 매일 손으로 켜야 했습니다. EventBridge와 Lambda로 매일 09:01에 자동으로 켜지게 만들었습니다.</li>
-<li><strong>장애</strong> Airflow를 올린 EC2가 통째로 멈춘 원인을 커널 로그로 찾았습니다. <a href="{{ '/troubleshooting/ec2-oom/' | relative_url }}">EC2 멈춤, 원인은 OOM Killer</a></li>
+<li><strong>장애</strong> Airflow를 올린 EC2가 통째로 멈춘 원인을 커널 로그로 찾았습니다. <a href="{{ '/troubleshooting/ec2-oom/' | relative_url }}">EC2 메모리 부족에 따른 Airflow 워커 종료 분석 및 복구</a></li>
 </ul>
 <p><a href="{{ '/projects/devcourse-platform/' | relative_url }}">전체 내용 보기</a></p></div>
 </div>
 
 <h2>트러블슈팅</h2>
 <ul>
-<li><a href="{{ '/troubleshooting/ec2-oom/' | relative_url }}">EC2 멈춤, 원인은 OOM Killer</a> 동시 실행 수를 16에서 2로 낮춰 해결</li>
-<li><a href="{{ '/troubleshooting/db-index/' | relative_url }}">운영 DB 조회 8.07초에서 0.07초로</a> 복합 인덱스로 타임아웃 해결</li>
+<li><a href="{{ '/troubleshooting/ec2-oom/' | relative_url }}">EC2 메모리 부족에 따른 Airflow 워커 종료 분석 및 복구</a> 동시 실행 수를 16에서 2로 낮춰 해결</li>
+<li><a href="{{ '/troubleshooting/db-index/' | relative_url }}">운영 DB 조회 타임아웃 개선</a> 복합 인덱스로 8.07초에서 0.07초</li>
 </ul>
-<p><a href="{{ '/troubleshooting/' | relative_url }}">트러블슈팅 5건 전체 보기</a></p>
+<p><a href="{{ '/troubleshooting/' | relative_url }}">트러블슈팅 4건 전체 보기</a></p>
 
 <h2>교육</h2>
 <table class="news">
