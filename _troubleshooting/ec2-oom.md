@@ -8,13 +8,9 @@ keywords: Linux | AWS EC2
 ---
 <p class="meta">데브코스 최종 프로젝트 | 4인 팀 | AWS 인프라 담당 | 2025.11 ~ 2026.01</p>
 
-응답하지 않던 EC2의 원인은 커널의 OOM Killer였습니다. Swap으로 접속은 복구했지만 워크플로우는 계속 죽었습니다. 남은 원인은 Airflow Celery의 동시 실행 수 16이었고, 이 값을 2로 낮춰 해결했습니다.
-
-## 상황
+응답하지 않던 EC2의 원인은 커널의 OOM Killer였습니다. Swap으로 접속은 복구했지만 워크플로우는 계속 죽었습니다. 남은 원인은 Airflow Celery의 동시 실행 수 16이었습니다. 이 값을 2로 낮춰 해결했습니다.
 
 Airflow를 Docker Compose로 로컬에서 검증한 뒤 EC2 t3.medium(메모리 3.7GiB)에 올렸습니다. 웹 UI에서 접속 정보를 등록하려는 순간 화면이 멈췄습니다. 인스턴스 전체가 응답하지 않았습니다.
-
-## 첫 가설: 웹 서버 문제
 
 처음에는 웹 서버 문제라고 생각했습니다. 강제 재시작 뒤 UI 대신 CLI로 같은 작업을 했는데 똑같이 멈췄습니다. UI는 원인에서 제외하고 메모리부터 확인했습니다.
 
@@ -35,7 +31,7 @@ grep -i "killed process" /tmp/oom_check.log
 
 <figure><img src="{{ '/assets/img/oom.svg' | relative_url }}" alt="OOM 분석 흐름"></figure>
 
-## Swap 구성: 접속은 복구, 실행은 실패
+먼저 Swap 2GB를 만들었습니다.
 
 ```
 sudo fallocate -l 2G /swapfile
@@ -51,8 +47,6 @@ echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab
 Process 'ForkPoolWorker-1' exited with 'signal 9 (SIGKILL)'
 ```
 
-## 조치: 동시 실행 수 조정
-
 Celery 기본 동시 실행 수 16은 이 인스턴스 메모리에 비해 크다고 판단했습니다. Swap은 여유를 조금 벌어 준 정도였습니다.
 
 | 항목 | 변경 전 | 변경 후 |
@@ -62,7 +56,7 @@ Celery 기본 동시 실행 수 16은 이 인스턴스 메모리에 비해 크�
 
 변경 뒤 워크플로우가 정상 실행됐습니다. t3.large로 올리면 비용이 계속 들어서 설정을 맞추는 쪽을 골랐습니다.
 
-## 개선점
+개선점은 다음과 같습니다.
 
 - 2는 이 인스턴스에 맞춘 값입니다. 작업량이 늘면 메모리 사용량을 측정해 다시 정합니다.
 - 단일 노드에서는 LocalExecutor로 메시지 브로커(Redis)를 빼면 메모리를 더 아낄 수 있습니다.
