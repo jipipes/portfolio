@@ -33,7 +33,7 @@ grep -i "killed process" /tmp/oom_check.log
 
 커널이 메모리 압박 속에서 프로세스를 종료하고 있었습니다. 밖에서 보면 먹통과 같았습니다.
 
-<figure><img src="{{ '/assets/img/oom.svg' | relative_url }}" alt="OOM 분석 흐름"><figcaption>증상에서 조치까지의 순서</figcaption></figure>
+<figure><img src="{{ '/assets/img/oom.svg' | relative_url }}" alt="OOM 분석 흐름"></figure>
 
 ## Swap 구성: 접속은 복구, 실행은 실패
 

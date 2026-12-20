@@ -32,7 +32,7 @@ title: Portfolio
 <li>감시 센서는 dev에서 일부러 낸 실패를 약 70초 만에 감지했습니다.</li>
 </ul></div>
 </div>
-<figure><a href="{{ '/projects/fanding-data-infra/' | relative_url }}"><img src="{{ '/assets/img/data-infra.svg' | relative_url }}" alt="데이터 인프라 구조도"></a><figcaption>실선은 데이터 흐름, 점선은 실행 제어와 알림. 브론즈는 원본 적재, 실버는 정제와 검사, 골드는 서비스용 데이터</figcaption></figure>
+<figure><a href="{{ '/projects/fanding-data-infra/' | relative_url }}"><img src="{{ '/assets/img/data-infra.svg' | relative_url }}" alt="데이터 인프라 구조도"></a><figcaption>실선은 데이터 흐름, 점선은 실행 제어와 알림</figcaption></figure>
 
 <h4>오케스트레이터 선택</h4>
 <p>가장 풀고 싶던 문제는 실패를 쿼리로 확인해야 알 수 있다는 점이었습니다. Airflow는 현재 데이터 규모에 비해 과하다는 피드백을 받아 가벼운 오케스트레이터를 찾았습니다. Prefect, Dagster, Argo Workflows, Kubernetes CronJob을 비교해 Dagster를 골랐습니다.</p>
@@ -46,7 +46,7 @@ title: Portfolio
 <p>실행은 기존 EKS의 데이터 전용 노드에서 합니다. 회사가 서비스를 ECS에서 EKS로 옮기는 중이어서 회사의 인프라 표준에 맞췄고 상주 ECS의 비용과 AWS Batch 연동 제약도 고려했습니다.</p>
 
 <h4>실행 환경 설계와 배포</h4>
-<figure><img src="{{ '/assets/img/gitops.svg' | relative_url }}" alt="이미지 게시와 배포 흐름"><figcaption>Actions는 클러스터에 직접 배포하지 않음</figcaption></figure>
+<figure><img src="{{ '/assets/img/gitops.svg' | relative_url }}" alt="이미지 게시와 배포 흐름"></figure>
 <p>AWS 자원은 Pulumi로, 환경별 배포 구성은 Helm과 Kustomize로 코드화했습니다. PR이 머지되면 GitHub Actions가 이미지를 ECR에 올리고 Flux가 새 태그를 감지해 EKS에 반영합니다. 게시 전에 Dagster 정의를 실제로 불러 보는 검증을 넣었습니다. <a href="{{ '/troubleshooting/gitops/' | relative_url }}">데이터 실행 환경의 코드화와 Git 배포</a></p>
 
 <h4>운영 조회 환경과 권한 분리</h4>

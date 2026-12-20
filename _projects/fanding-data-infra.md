@@ -14,7 +14,7 @@ keywords: Dagster | EKS | Pulumi | Flux | S3
 - **내 역할** 요구사항 정리, 설계, 코드와 변경 PR 작성
 - **용어** 브론즈는 원본 적재, 실버는 정제와 검사를 거친 데이터, 골드는 서비스에서 바로 쓰는 데이터입니다.
 
-## 1. 개요와 담당 범위
+## 개요와 담당 범위
 
 | 항목 | 내용 |
 | --- | --- |
@@ -26,7 +26,7 @@ keywords: Dagster | EKS | Pulumi | Flux | S3
 | 운영 범위 | 브론즈, 실버, 골드 단계. 골드 서빙 DB는 RDS 이전 진행 중 |
 | 주요 기술 | AWS, EKS, Dagster, Pulumi, Helm, Kustomize, GitHub Actions, Flux, S3(Parquet), DuckDB, PostgreSQL, Grafana |
 
-## 2. 기존 운영 환경과 문제
+## 문제와 목표
 
 데이터 작업은 공용 작업 실행 환경에서 돌았습니다. 다른 작업과 메모리를 나눠 쓰다 보니 메모리 초과로 정기 실행이 실패하기도 했습니다. 설정을 바꾸려면 그때마다 별도 요청이 필요했습니다.
 
@@ -39,13 +39,13 @@ keywords: Dagster | EKS | Pulumi | Flux | S3
 | 단계 연결 | 시간차 스케줄 | Dagster의 상태 기반 실행 |
 | 실패 발견 | 데이터 조회 시 | 감시 센서의 Slack 알림 |
 
-## 3. 개선 목표
+목표는 세 가지였습니다.
 
 - 독립된 데이터 워크로드 운영
 - 재현 가능한 코드 기반 구성
 - 실행 상태의 가시성과 안정성
 
-## 4. 아키텍처
+## 아키텍처
 
 <figure><img src="{{ '/assets/img/data-infra.svg' | relative_url }}" alt="데이터 인프라 구조도"><figcaption>실선은 데이터 흐름, 점선은 실행 제어와 알림</figcaption></figure>
 
@@ -63,7 +63,7 @@ Job은 Dagster가 EKS의 데이터 전용 노드에서 실행합니다. 사용�
 
 <figure><img src="{{ '/assets/img/dagster-run-flow.svg' | relative_url }}" alt="Dagster 실행 흐름"></figure>
 
-## 5. 기술적 의사결정
+## 기술적 의사결정
 
 ### 왜 Dagster인가
 
@@ -91,7 +91,7 @@ Job은 Dagster가 EKS의 데이터 전용 노드에서 실행합니다. 사용�
 
 Dagster는 Run마다 Kubernetes Job과 Pod를 하나씩 띄웁니다. 공용 환경에서는 다른 작업과 메모리를 나눠 쓰다가 정기 실행이 실패했습니다. Run이 Pod 단위로 나뉘면 Run별 최대 메모리 사용량을 기록할 수 있고 브론즈 Job에는 최대 실행 시간 1시간을 둘 수 있습니다.
 
-## 6. 인프라 코드화와 배포 자동화
+## 구축과 배포
 
 - AWS 자원(S3, ECR, IAM): Pulumi 코드로 정의
 - 환경별 배포 구성: Helm 값과 Kustomize overlay로 dev와 main 분리
@@ -109,7 +109,7 @@ PR이 dev나 main에 머지되면 GitHub Actions가 이미지를 빌드해 ECR�
 
 처음에는 모듈 import만 확인했습니다. 지연 로딩 때문에 깨진 정의를 놓칠 수 있다는 리뷰를 받고 정의 검증 명령으로 바꿨습니다. 구현 과정은 [데이터 실행 환경의 코드화와 Git 배포]({{ '/troubleshooting/gitops/' | relative_url }})에 있습니다.
 
-## 7. 운영 자동화
+## 운영 자동화
 
 ### 운영 조회 환경과 권한 분리
 
@@ -132,7 +132,7 @@ PR이 dev나 main에 머지되면 GitHub Actions가 이미지를 빌드해 ECR�
 
 백업과 복구 목표(RPO와 RTO)는 아직 정의하지 않았습니다.
 
-## 8. 검증과 운영 결과
+## 검증과 결과
 
 | 기존 문제 | 설계와 구현 | 확인한 결과 |
 | --- | --- | --- |
@@ -145,7 +145,7 @@ PR이 dev나 main에 머지되면 GitHub Actions가 이미지를 빌드해 ECR�
 
 백필 타임아웃의 원인 분석과 인덱스 설계는 [운영 DB 조회 타임아웃 개선]({{ '/troubleshooting/db-index/' | relative_url }})에 있습니다.
 
-## 9. 한계와 회고
+## 한계와 회고
 
 ### 성과
 

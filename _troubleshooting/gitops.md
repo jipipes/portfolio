@@ -19,7 +19,7 @@ keywords: IaC | GitOps
 
 기존 EKS 클러스터와 배포 표준 위에서 데이터 워크로드의 구성 정의와 코드, 변경 PR을 맡았습니다.
 
-<figure><img src="{{ '/assets/img/gitops.svg' | relative_url }}" alt="이미지 게시와 배포 흐름"><figcaption>Actions는 클러스터에 직접 배포하지 않음. dev와 prod는 저장소와 태그가 분리됨</figcaption></figure>
+<figure><img src="{{ '/assets/img/gitops.svg' | relative_url }}" alt="이미지 게시와 배포 흐름"></figure>
 
 ## 한 일
 

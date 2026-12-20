@@ -13,7 +13,7 @@ keywords: AWS | EC2 | RDS | Athena | Lambda
 - **결과** 파이프라인이 매일 자동으로 돌고 대시보드가 RDS를 조회합니다. 최종 프로젝트는 8팀 중 2위였습니다.
 - **내 역할** AWS 인프라 구축, Streamlit 환경과 공통 레이아웃. ETL과 ELT, dbt, 대시보드 화면, CI/CD는 팀원이 맡았습니다.
 
-## 1. 개요와 담당 범위
+## 개요와 담당 범위
 
 | 항목 | 내용 |
 | --- | --- |
@@ -26,7 +26,7 @@ keywords: AWS | EC2 | RDS | Athena | Lambda
 
 팀의 ETL과 ELT 로직은 로컬(Docker, MinIO)에서 먼저 검증했습니다. 저는 이 로직을 올릴 AWS 환경을 만들었습니다.
 
-## 2. AWS 아키텍처
+## AWS 아키텍처와 인프라 구성
 
 <figure><img src="{{ '/assets/img/devcourse-aws.svg' | relative_url }}" alt="데브코스 AWS 구성도"></figure>
 
@@ -41,7 +41,7 @@ keywords: AWS | EC2 | RDS | Athena | Lambda
 
 Airflow와 dbt는 같은 EC2에서 각각 Docker 컨테이너로 돕니다. Airflow DAG가 Docker 소켓으로 dbt 컨테이너를 실행하는 구조입니다. 대시보드는 별도 EC2의 Streamlit이 RDS를 조회합니다.
 
-## 3. Linux 서버와 네트워크 구성
+### 서버와 네트워크 구성
 
 - 컴퓨팅: Airflow용 EC2와 Streamlit용 EC2, 둘 다 t3.medium
 - 네트워크: VPC 안에 두 EC2와 RDS 배치
@@ -49,7 +49,7 @@ Airflow와 dbt는 같은 EC2에서 각각 Docker 컨테이너로 돕니다. Airf
 - 저장과 조회: S3 Parquet, Glue Data Catalog, Athena
 - 데이터베이스: RDS PostgreSQL
 
-## 4. 인스턴스 기동 자동화
+## 인스턴스 기동 자동화와 모니터링
 
 배포 자동화(GitHub Actions)는 팀원이 만들었고, 배포 대상 서버의 접근 설정은 제가 맡았습니다.
 
@@ -60,7 +60,12 @@ Airflow와 dbt는 같은 EC2에서 각각 Docker 컨테이너로 돕니다. Airf
 - IAM: 대상 EC2와 RDS의 `Start` 동작만 허용하는 인라인 정책으로 최소 권한 적용
 - 실행 로그와 오류: CloudWatch Logs에 기록
 
-## 5. 메모리 장애 분석과 복구
+### 모니터링과 백업
+
+- 모니터링: CloudWatch로 인프라 자원 사용량을 살피고 임계치를 넘으면 메일 알림
+- 백업: 구성하지 않음. 프로젝트 종료 뒤 자원 반납에 대비해 로컬 환경에서 다시 만들 수 있게 준비
+
+## 메모리 장애 분석과 복구
 
 ### EC2 전체 멈춤
 
@@ -71,7 +76,7 @@ Airflow와 dbt는 같은 EC2에서 각각 Docker 컨테이너로 돕니다. Airf
 
 전체 과정은 [EC2 메모리 부족에 따른 Airflow 워커 종료 분석 및 복구]({{ '/troubleshooting/ec2-oom/' | relative_url }})에 있습니다.
 
-## 6. 비용과 시스템 자원 사이의 의사결정
+## 비용과 시스템 자원 사이의 의사결정
 
 ### 구성 선택 이유
 
@@ -89,12 +94,7 @@ Airflow와 dbt는 같은 EC2에서 각각 Docker 컨테이너로 돕니다. Airf
 - 조치: 같은 쿼리를 로그로 비교해 PostgreSQL 약 0.1초, Athena 약 1.5초를 확인하고 RDS 도입
 - 결과: Gold 마트를 RDS에 적재해 대시보드가 RDS를 조회
 
-## 7. 모니터링과 백업
-
-- 모니터링: CloudWatch로 인프라 자원 사용량을 살피고 임계치를 넘으면 메일 알림
-- 백업: 구성하지 않음. 프로젝트 종료 뒤 자원 반납에 대비해 로컬 환경에서 다시 만들 수 있게 준비
-
-## 8. 회고
+## 회고
 
 ### 성과
 
