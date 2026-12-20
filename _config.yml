@@ -9,6 +9,12 @@ kramdown:
   hard_wrap: false
 # 홈 화면 프로필 사진: true로 바꾸면 사진이 나옵니다
 show_photo: false
+# 하단 연락처: 비워 두면 표시되지 않습니다
+contact:
+  email: soojin.jeong.work@gmail.com
+  phone: "010-7760-7427"
+  github: "https://github.com/jipipes"
+  linkedin: "https://www.linkedin.com/in/soojin-jeong-dev/"
 collections:
   projects:
     output: true

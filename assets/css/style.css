@@ -65,3 +65,4 @@ footer{border-top:1px solid var(--line);color:var(--sub);font-size:13.5px;text-a
 .tcards{grid-template-columns:repeat(2,1fr)}
 p,li{line-height:1.8}
 @media(max-width:560px){.lead{font-size:1.15rem;line-height:1.65}.facts td{font-size:14px;padding:10px 6px;vertical-align:top}.stats,.tcards{grid-template-columns:1fr}.stats>*+*{border-left:0;border-top:1px solid var(--line)}}
+.contact{margin:0 0 10px;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;font-size:14px}.contact a{white-space:nowrap;display:inline-flex;align-items:center;gap:6px;color:inherit;text-decoration:none}.contact a:hover{color:var(--fg,#111);text-decoration:underline}.contact svg{flex:none}

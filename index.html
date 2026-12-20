@@ -60,10 +60,10 @@ title: Portfolio
 </div>
 
 <h2>트러블슈팅</h2>
-<div class="stats tcards">
-<a href="{{ '/troubleshooting/ec2-oom/' | relative_url }}"><b>16에서 2</b><span>EC2 메모리 부족으로 종료되던 Airflow 워커를 Celery 동시 실행 수 조정으로 복구</span></a>
-<a href="{{ '/troubleshooting/db-index/' | relative_url }}"><b>8.07초에서 0.07초</b><span>운영 DB 조회 타임아웃을 복합 인덱스로 개선</span></a>
-</div>
+<ul>
+<li><a href="{{ '/troubleshooting/ec2-oom/' | relative_url }}">EC2 메모리 부족에 따른 Airflow 워커 종료 분석 및 복구</a><br>Celery 동시 실행 수를 16에서 2로 낮춰 복구</li>
+<li><a href="{{ '/troubleshooting/db-index/' | relative_url }}">운영 DB 조회 타임아웃 개선</a><br>복합 인덱스 적용으로 조회 시간 8.07초에서 0.07초로 단축</li>
+</ul>
 <p><a href="{{ '/troubleshooting/' | relative_url }}">트러블슈팅 4건 전체 보기</a></p>
 
 <h2>교육</h2>
