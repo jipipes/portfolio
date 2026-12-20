@@ -6,15 +6,17 @@ description: 기존 EKS에 데이터 전용 실행 환경을 만들고 배포와
 image: data-infra.svg
 keywords: Dagster | EKS | Pulumi | Flux | S3
 ---
-## 한눈에 보기
+## 프로젝트 개요와 담당 범위
 
-**문제**
-
-실행이 시간대별로 정해 둔 스케줄이나 사람의 수동 실행에 의존했고 앞 단계가 실패해도 뒤 단계가 그대로 돌았습니다. 누군가 쿼리를 해 봐야 문제를 알 수 있었고 공용 작업 환경의 메모리 초과로 정기 실행이 실패하기도 했습니다.
-
-**한 일**
-
-기존 EKS 클러스터의 데이터 전용 노드에서 각 데이터 작업이 Kubernetes Job으로 실행되도록 워크로드와 배포 구성을 설계했습니다. 구성은 코드로 정의해 PR로 배포합니다.
+| 항목 | 내용 |
+| --- | --- |
+| 기간 | 2026.09 ~ 2026.12 (방향 조사부터 운영 반영까지) |
+| 소속 | 팬딩 AI&DATA팀 인턴 |
+| 목표 | 데이터 작업의 실행 안정성 확보와 장애 감지 자동화 |
+| 담당 | 요구사항 정리, 실행 환경 설계, 인프라와 배포 코드 작성, 감시 로직 구현과 검증 |
+| 협업 | 데이터팀이 PR을 올리면 인프라 담당 팀이 리뷰하고 적용 |
+| 운영 범위 | 브론즈, 실버, 골드 단계. 골드 서빙 DB는 RDS 이전 진행 중 |
+| 주요 기술 | AWS, EKS, Dagster, Pulumi, Helm, Kustomize, GitHub Actions, Flux, S3(Parquet), DuckDB, PostgreSQL, Grafana |
 
 **담당 업무**
 
@@ -34,17 +36,23 @@ keywords: Dagster | EKS | Pulumi | Flux | S3
 
 브론즈는 원본 적재, 실버는 정제와 검사를 거친 데이터, 골드는 서비스에서 바로 쓰는 데이터입니다.
 
-## 개요와 담당 범위
+## 아키텍처
 
-| 항목 | 내용 |
-| --- | --- |
-| 기간 | 2026.09 ~ 2026.12 (방향 조사부터 운영 반영까지) |
-| 소속 | 팬딩 AI&DATA팀 인턴 |
-| 목표 | 데이터 작업의 실행 안정성 확보와 장애 감지 자동화 |
-| 담당 | 요구사항 정리, 실행 환경 설계, 인프라와 배포 코드 작성, 감시 로직 구현과 검증 |
-| 협업 | 데이터팀이 PR을 올리면 인프라 담당 팀이 리뷰하고 적용 |
-| 운영 범위 | 브론즈, 실버, 골드 단계. 골드 서빙 DB는 RDS 이전 진행 중 |
-| 주요 기술 | AWS, EKS, Dagster, Pulumi, Helm, Kustomize, GitHub Actions, Flux, S3(Parquet), DuckDB, PostgreSQL, Grafana |
+<figure><img src="{{ '/assets/img/data-infra.svg' | relative_url }}" alt="데이터 인프라 구조도"><figcaption>실선은 데이터 흐름, 점선은 실행 제어와 알림</figcaption></figure>
+
+데이터는 다섯 단계로 흐릅니다.
+
+1. 서비스 운영 DB를 직접 읽지 않고 분석용 DB의 일일 스냅샷을 읽기 전용으로 조회합니다.
+2. 브론즈 적재 Job이 원천 데이터를 하루 단위로 S3 `raw/`에 Parquet으로 저장합니다.
+3. 실버 변환 Job이 DuckDB로 정제하고 필수 검사를 거쳐 `processed/`에 저장합니다.
+4. 검증을 통과한 데이터를 골드 제공 DB(PostgreSQL)에 적재합니다.
+5. 대시보드가 골드 제공 DB를 조회합니다.
+
+### 실행 흐름
+
+Job은 Dagster가 EKS의 데이터 전용 노드에서 실행합니다. 사용자 요청과 스케줄, 센서가 실행을 만들면 대기열에 쌓입니다. daemon이 동시 실행 조건을 확인한 뒤 Run마다 Job과 Pod를 하나씩 띄웁니다.
+
+<figure><img src="{{ '/assets/img/dagster-run-flow.svg' | relative_url }}" alt="Dagster 실행 흐름"></figure>
 
 ## 문제와 목표
 
@@ -64,24 +72,6 @@ keywords: Dagster | EKS | Pulumi | Flux | S3
 - 독립된 데이터 워크로드 운영
 - 재현 가능한 코드 기반 구성
 - 실행 상태의 가시성과 안정성
-
-## 아키텍처
-
-<figure><img src="{{ '/assets/img/data-infra.svg' | relative_url }}" alt="데이터 인프라 구조도"><figcaption>실선은 데이터 흐름, 점선은 실행 제어와 알림</figcaption></figure>
-
-데이터는 다섯 단계로 흐릅니다.
-
-1. 서비스 운영 DB를 직접 읽지 않고 분석용 DB의 일일 스냅샷을 읽기 전용으로 조회합니다.
-2. 브론즈 적재 Job이 원천 데이터를 하루 단위로 S3 `raw/`에 Parquet으로 저장합니다.
-3. 실버 변환 Job이 DuckDB로 정제하고 필수 검사를 거쳐 `processed/`에 저장합니다.
-4. 검증을 통과한 데이터를 골드 제공 DB(PostgreSQL)에 적재합니다.
-5. 대시보드가 골드 제공 DB를 조회합니다.
-
-### 실행 흐름
-
-Job은 Dagster가 EKS의 데이터 전용 노드에서 실행합니다. 사용자 요청과 스케줄, 센서가 실행을 만들면 대기열에 쌓입니다. daemon이 동시 실행 조건을 확인한 뒤 Run마다 Job과 Pod를 하나씩 띄웁니다.
-
-<figure><img src="{{ '/assets/img/dagster-run-flow.svg' | relative_url }}" alt="Dagster 실행 흐름"></figure>
 
 ## 기술적 의사결정
 
@@ -132,6 +122,8 @@ PR이 dev나 main에 머지되면 GitHub Actions가 이미지를 빌드해 ECR�
 ## 운영 자동화
 
 ### 운영 조회 환경과 권한 분리
+
+<figure><img src="{{ '/assets/img/roles.svg' | relative_url }}" alt="조회 경로와 쓰기 경로의 분리"><figcaption>파란 선은 조회, 빨간 선은 쓰기</figcaption></figure>
 
 팀원은 개발 환경의 접속 정보만 가지고 있어 운영 환경의 실행 상태를 직접 볼 수 없었습니다. 기존 운영 DB 계정에는 쓰기 권한이 있어 그대로 나눠 줄 수 없었습니다. 그래서 조회 전용 DB 역할을 만들고 Shell 스크립트로 접속 정보 설정과 Grafana 컨테이너 실행을 표준화했습니다. 상시 운영 서버 없이 팀원이 각자 로컬에서 같은 대시보드를 쓰는 방식입니다. 조회 전용 역할로 쓰기를 시도하면 거부되는 것까지 확인했습니다. 구현 과정은 [쓰기 권한 없는 운영 화면 공유]({{ '/troubleshooting/readonly-grafana/' | relative_url }})에 있습니다.
 
