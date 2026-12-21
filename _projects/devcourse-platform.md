@@ -54,7 +54,7 @@ Airflow와 dbt는 같은 EC2에서 각각 Docker 컨테이너로 돕니다. Airf
 ### 서버와 네트워크 구성
 
 - 컴퓨팅: Airflow용 EC2와 Streamlit용 EC2, 둘 다 t3.medium
-- 네트워크: VPC 안에 두 EC2와 RDS 배치
+- 네트워크: VPC 안의 퍼블릭 서브넷에 두 EC2와 RDS 배치. 서브넷을 나누지 않고 보안 그룹으로 접근을 제한
 - 접근 제어: EC2는 운영자 IP와 내부 통신 포트(SSH 22, 웹 8080과 8501)만 허용. RDS는 인터넷(0.0.0.0/0)을 막고 EC2 보안 그룹에서 오는 연결만 허용
 - 저장과 조회: S3 Parquet, Glue Data Catalog, Athena
 - 데이터베이스: RDS PostgreSQL
@@ -113,4 +113,5 @@ Airflow와 dbt는 같은 EC2에서 각각 Docker 컨테이너로 돕니다. Airf
 
 - 같은 동시 실행 값은 인스턴스 크기가 바뀌면 달라지므로 측정 기반으로 재설정
 - Airflow가 EC2 한 대에 몰려 있어 컨테이너 오케스트레이션(ECS Fargate 등)으로 전환 검토
+- 네트워크를 퍼블릭과 프라이빗 서브넷으로 나누기. RDS는 프라이빗 서브넷에 두고 외부 접근은 EC2에서만 허용
 - 백업과 알림 기준 보강
