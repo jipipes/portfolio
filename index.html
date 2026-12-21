@@ -42,7 +42,7 @@ title: Portfolio
 <li><strong>접근 권한:</strong> 운영 DB의 쓰기 권한을 공유하지 않고도 팀원이 작업 상태를 볼 수 있도록 PostgreSQL 조회 전용 역할을 분리하고 Shell 기반 Grafana 실행 환경을 구성했습니다. <a href="{{ '/troubleshooting/readonly-grafana/' | relative_url }}">조회 권한 분리와 검증 과정</a></li>
 <li><strong>장애 대응:</strong> HTTP 502 오류로 하루치 데이터가 누락된 문제를 복구하고 일시적 오류 재시도와 중복 적재 방지 로직을 구현했습니다. 실행 실패, 누락, 지연을 구분해 Slack으로 알리는 감시 센서도 작성했습니다. <a href="{{ '/troubleshooting/http502-retry/' | relative_url }}">502 누락과 재시도</a></li>
 </ul>
-<p><a href="{{ '/projects/fanding-data-infra/' | relative_url }}">선택 근거, 구축 과정, 회고 전체 보기</a></p>
+<p><a href="{{ '/projects/fanding-data-infra/' | relative_url }}">전체 내용 보기</a></p>
 
 <h2>팀 프로젝트</h2>
 <h3>농수산물 가격 대시보드 인프라 구축</h3>
@@ -67,7 +67,9 @@ title: Portfolio
 <p><a href="{{ '/troubleshooting/' | relative_url }}">트러블슈팅 5건 전체 보기</a></p>
 
 <h2>교육</h2>
-<table class="news">
-<tr><td>2026.02 ~ 04</td><td>KISIA 시큐리티 아카데미 (Linux 명령어 및 파일 권한 관리, Cisco Packet Tracer 기반 네트워크 구성, Wireshark 패킷 분석, 클라우드 보안 스크립트 작성 및 Windows 취약점 진단 실습)</td></tr>
-<tr><td>2025.09 ~ 2026.01</td><td>프로그래머스 데이터 엔지니어링 데브코스 7기 수료. 최종 프로젝트 AWS 인프라 담당 (8팀 중 2위)</td></tr>
-</table>
+<div class="edu">
+<p class="eh"><b>KISIA 시큐리티 아카데미</b><span>2026.02 ~ 2026.04 교육 수강</span></p>
+<p class="es">Linux 명령어 및 파일 권한 관리, Cisco Packet Tracer 기반 네트워크 구성, Wireshark 패킷 분석, 클라우드 보안 스크립트 작성 및 Windows 취약점 진단 실습</p>
+<p class="eh"><b>프로그래머스 데이터 엔지니어링 데브코스 7기</b><span>2025.09 ~ 2026.01 수료</span></p>
+<p class="es">Docker와 AWS를 활용한 실행 환경 구축, Airflow 기반 워크플로우 관리, Kafka와 Spark 기반 데이터 처리 실습</p>
+</div>
